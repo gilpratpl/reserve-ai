@@ -526,7 +526,7 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
         </div>
       </div>
 
-      {/* On-demand Video Modal (zero 14MB preload on first paint) */}
+      {/* On-demand Video Modal (switches automatically between CA and ES) */}
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>
         <DialogContent className="sm:max-w-4xl p-4 sm:p-6">
           <DialogHeader>
@@ -534,8 +534,9 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
           </DialogHeader>
           <div className="rounded-xl overflow-hidden bg-black border border-border">
             <video
+              key={language === "ca" ? "ca" : "es"}
               className="w-full aspect-video"
-              src="/reserbot.mp4"
+              src={language === "ca" ? "/reserbot-ca.mp4" : "/reserbot-es.mp4"}
               controls
               autoPlay
               playsInline
