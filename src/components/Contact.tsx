@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useForm, ValidationError } from "@formspree/react";
+import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2, Clock, Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -7,8 +6,8 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE_DISPLAY,
   CONTACT_PHONE_RAW,
-  FORMSPREE_FORM_ID,
   getWhatsAppUrl,
+  submitWeb3Form,
   trackMetaEvent,
 } from "@/lib/analytics";
 
@@ -17,7 +16,9 @@ const inputClass =
 
 const Contact = () => {
   const { language } = useLanguage();
-  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
+  const [submitting, setSubmitting] = useState(false);
+  const [succeeded, setSucceeded] = useState(false);
+  const [error, setError] = useState(false);
 
   const copy = {
     es: {
@@ -135,11 +136,25 @@ const Contact = () => {
 
   const t = copy[language];
 
-  useEffect(() => {
-    if (state.succeeded) {
-      trackMetaEvent("Lead", { content_name: "Contact Form", language });
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(false);
+
+    try {
+      const ok = await submitWeb3Form(e.currentTarget, "Nou missatge de contacte · Reserbot");
+      if (ok) {
+        setSucceeded(true);
+        trackMetaEvent("Lead", { content_name: "Contact Form", language });
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
     }
-  }, [state.succeeded, language]);
+  };
 
   return (
     <section className="py-20 md:py-28 border-t border-border/60" id="contact">
@@ -243,14 +258,14 @@ const Contact = () => {
             </div>
           </div>
 
-          {/* Right: Integrated Contact Form */}
+          {/* Right: Integrated Contact Form (Web3Forms) */}
           <div className="rounded-3xl bg-card border border-border/90 p-6 sm:p-8 shadow-soft">
             <div className="mb-6">
               <h3 className="text-xl font-bold text-foreground">{t.formTitle}</h3>
               <p className="text-sm text-muted-foreground mt-1">{t.formSubtitle}</p>
             </div>
 
-            {state.succeeded ? (
+            {succeeded ? (
               <div className="flex flex-col items-center justify-center text-center py-12 space-y-3">
                 <div className="w-14 h-14 rounded-full bg-emerald-500/12 text-emerald-700 flex items-center justify-center">
                   <CheckCircle2 className="w-8 h-8" />
@@ -262,90 +277,59 @@ const Contact = () => {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <input type="hidden" name="source" value="Reserbot Landing · Contact Form" />
                 <input type="hidden" name="language" value={language} />
+                <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
 
                 <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <input
-                      className={inputClass}
-                      type="text"
-                      name="name"
-                      placeholder={t.name}
-                      required
-                    />
-                    <ValidationError
-                      field="name"
-                      errors={state.errors}
-                      className="text-xs text-destructive mt-1"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      className={inputClass}
-                      type="text"
-                      name="restaurant"
-                      placeholder={t.restaurant}
-                      required
-                    />
-                    <ValidationError
-                      field="restaurant"
-                      errors={state.errors}
-                      className="text-xs text-destructive mt-1"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <input
-                      className={inputClass}
-                      type="email"
-                      name="email"
-                      placeholder={t.email}
-                      required
-                    />
-                    <ValidationError
-                      field="email"
-                      errors={state.errors}
-                      className="text-xs text-destructive mt-1"
-                    />
-                  </div>
-                  <div>
-                    <input
-                      className={inputClass}
-                      type="tel"
-                      name="phone"
-                      placeholder={t.phone}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <textarea
-                    className={`${inputClass} min-h-[120px] resize-none`}
-                    name="message"
-                    placeholder={t.message}
+                  <input
+                    className={inputClass}
+                    type="text"
+                    name="name"
+                    placeholder={t.name}
                     required
                   />
-                  <ValidationError
-                    field="message"
-                    errors={state.errors}
-                    className="text-xs text-destructive mt-1"
+                  <input
+                    className={inputClass}
+                    type="text"
+                    name="restaurant"
+                    placeholder={t.restaurant}
+                    required
                   />
                 </div>
 
-                {state.errors && state.errors.getFormErrors().length > 0 && (
-                  <p className="text-xs text-destructive">{t.errorGeneric}</p>
-                )}
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <input
+                    className={inputClass}
+                    type="email"
+                    name="email"
+                    placeholder={t.email}
+                    required
+                  />
+                  <input
+                    className={inputClass}
+                    type="tel"
+                    name="phone"
+                    placeholder={t.phone}
+                    required
+                  />
+                </div>
+
+                <textarea
+                  className={`${inputClass} min-h-[120px] resize-none`}
+                  name="message"
+                  placeholder={t.message}
+                  required
+                />
+
+                {error && <p className="text-xs text-destructive">{t.errorGeneric}</p>}
 
                 <Button
                   type="submit"
                   size="lg"
-                  disabled={state.submitting}
+                  disabled={submitting}
                   className="w-full h-12 rounded-full bg-primary hover:bg-primary-dark text-primary-foreground font-semibold text-base shadow-soft"
                 >
                   <Send className="w-4 h-4 mr-2" />
-                  {state.submitting ? t.submitting : t.submit}
+                  {submitting ? t.submitting : t.submit}
                 </Button>
               </form>
             )}

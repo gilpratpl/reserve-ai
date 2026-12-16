@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { useForm, ValidationError } from "@formspree/react";
+import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -10,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { CheckCircle2, ExternalLink } from "lucide-react";
-import { FORMSPREE_FORM_ID, trackMetaEvent } from "@/lib/analytics";
+import { submitWeb3Form, trackMetaEvent } from "@/lib/analytics";
 
 interface RequestDemoModalProps {
   open: boolean;
@@ -97,16 +96,35 @@ const RequestDemoModal = ({
 }: RequestDemoModalProps) => {
   const { language } = useLanguage();
   const t = copy[language];
-  const [state, handleSubmit] = useForm(FORMSPREE_FORM_ID);
+  const [submitting, setSubmitting] = useState(false);
+  const [succeeded, setSucceeded] = useState(false);
+  const [error, setError] = useState(false);
 
-  useEffect(() => {
-    if (state.succeeded) {
-      trackMetaEvent("Lead", {
-        content_name: selectedPlan || "Demo Modal",
-        language,
-      });
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setError(false);
+
+    try {
+      const subject = selectedPlan
+        ? `Nova sol·licitud (${selectedPlan}) · Reserbot`
+        : "Nova sol·licitud de demo · Reserbot";
+      const ok = await submitWeb3Form(e.currentTarget, subject);
+      if (ok) {
+        setSucceeded(true);
+        trackMetaEvent("Lead", {
+          content_name: selectedPlan || "Demo Modal",
+          language,
+        });
+      } else {
+        setError(true);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setSubmitting(false);
     }
-  }, [state.succeeded, selectedPlan, language]);
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -116,14 +134,14 @@ const RequestDemoModal = ({
           <DialogDescription className="text-sm sm:text-base">{t.description}</DialogDescription>
         </DialogHeader>
 
-        {selectedPlan && !state.succeeded && (
+        {selectedPlan && !succeeded && (
           <div className="inline-flex items-center gap-1.5 text-xs font-medium bg-primary/10 text-primary px-3 py-1.5 rounded-full self-start">
             <span>{t.planPrefix}</span>
             <strong className="font-semibold">{selectedPlan}</strong>
           </div>
         )}
 
-        {state.succeeded ? (
+        {succeeded ? (
           <div className="flex flex-col items-center gap-4 py-6 text-center">
             <div className="w-14 h-14 rounded-full bg-emerald-500/12 text-emerald-700 flex items-center justify-center">
               <CheckCircle2 className="w-8 h-8" />
@@ -150,70 +168,43 @@ const RequestDemoModal = ({
             <input type="hidden" name="source" value="Reserbot Landing · Modal Demo" />
             <input type="hidden" name="plan" value={selectedPlan || "General"} />
             <input type="hidden" name="language" value={language} />
+            <input type="checkbox" name="botcheck" className="hidden" style={{ display: "none" }} />
 
-            <div>
-              <input className={inputClass} type="text" name="name" placeholder={t.name} required />
-              <ValidationError field="name" errors={state.errors} className="text-xs text-destructive mt-1" />
-            </div>
+            <input className={inputClass} type="text" name="name" placeholder={t.name} required />
 
-            <div>
-              <input
-                className={inputClass}
-                type="text"
-                name="restaurant"
-                placeholder={t.restaurant}
-                required
-              />
-              <ValidationError
-                field="restaurant"
-                errors={state.errors}
-                className="text-xs text-destructive mt-1"
-              />
-            </div>
+            <input
+              className={inputClass}
+              type="text"
+              name="restaurant"
+              placeholder={t.restaurant}
+              required
+            />
 
             <div className="grid sm:grid-cols-2 gap-3">
-              <div>
-                <input
-                  className={inputClass}
-                  type="email"
-                  name="email"
-                  placeholder={t.email}
-                  required
-                />
-                <ValidationError
-                  field="email"
-                  errors={state.errors}
-                  className="text-xs text-destructive mt-1"
-                />
-              </div>
-              <div>
-                <input className={inputClass} type="tel" name="phone" placeholder={t.phone} required />
-              </div>
+              <input
+                className={inputClass}
+                type="email"
+                name="email"
+                placeholder={t.email}
+                required
+              />
+              <input className={inputClass} type="tel" name="phone" placeholder={t.phone} required />
             </div>
 
-            <div>
-              <textarea
-                className={`${inputClass} min-h-[84px] resize-none`}
-                name="message"
-                placeholder={t.message}
-              />
-              <ValidationError
-                field="message"
-                errors={state.errors}
-                className="text-xs text-destructive mt-1"
-              />
-            </div>
+            <textarea
+              className={`${inputClass} min-h-[84px] resize-none`}
+              name="message"
+              placeholder={t.message}
+            />
 
-            {state.errors && state.errors.getFormErrors().length > 0 && (
-              <p className="text-xs text-destructive">{t.errorGeneric}</p>
-            )}
+            {error && <p className="text-xs text-destructive">{t.errorGeneric}</p>}
 
             <Button
               type="submit"
-              disabled={state.submitting}
+              disabled={submitting}
               className="w-full rounded-full bg-primary hover:bg-primary-dark text-primary-foreground h-11 text-sm font-semibold shadow-soft"
             >
-              {state.submitting ? t.submitting : t.submit}
+              {submitting ? t.submitting : t.submit}
             </Button>
           </form>
         )}
