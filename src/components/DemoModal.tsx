@@ -26,50 +26,50 @@ const DemoModal = ({ open, onOpenChange }: DemoModalProps) => {
     es: {
       title: "Prueba Reserbot en vivo",
       description:
-        "Accede a nuestra plataforma de prueba y explora todas las funcionalidades. Puedes mirar y probar todo lo que quieras.",
+        "Accede al entorno de prueba y explora el calendario, el plano de mesas y la configuración.",
       credentialsLabel: "Credenciales de acceso",
       userLabel: "Usuario",
       passwordLabel: "Contraseña",
       copyUserToast: "Usuario",
       copyPasswordToast: "Contraseña",
-      cta: "Acceder a la demo",
+      cta: "Abrir entorno demo",
       note: "Se abrirá en una nueva pestaña. Usa las credenciales de arriba para iniciar sesión.",
     },
     en: {
       title: "Try Reserbot live",
       description:
-        "Access our demo environment and explore all the features. You can click around and test as much as you want.",
+        "Open our sandbox environment and explore the schedule, floor plan, and settings.",
       credentialsLabel: "Access credentials",
       userLabel: "User",
       passwordLabel: "Password",
       copyUserToast: "User",
       copyPasswordToast: "Password",
-      cta: "Open demo",
-      note: "The demo will open in a new tab. Use the credentials above to log in.",
+      cta: "Open demo environment",
+      note: "Opens in a new tab. Use the credentials above to sign in.",
     },
     ca: {
       title: "Prova Reserbot en viu",
       description:
-        "Accedeix al nostre entorn de prova i explora totes les funcionalitats. Pots mirar i provar tot el que vulguis.",
-      credentialsLabel: "Credencials d’accés",
+        "Accedeix a l'entorn de prova i explora l'horari, el plànol de taules i la configuració.",
+      credentialsLabel: "Credencials d'accés",
       userLabel: "Usuari",
       passwordLabel: "Contrasenya",
       copyUserToast: "Usuari",
       copyPasswordToast: "Contrasenya",
-      cta: "Accedir a la demo",
-      note: "S’obrirà en una pestanya nova. Utilitza les credencials de dalt per iniciar sessió.",
+      cta: "Obrir entorn demo",
+      note: "S'obrirà en una pestanya nova. Utilitza les credencials de dalt per iniciar sessió.",
     },
     it: {
       title: "Prova Reserbot dal vivo",
       description:
-        "Accedi al nostro ambiente demo ed esplora tutte le funzionalità. Puoi navigare e provare quanto vuoi.",
+        "Accedi all'ambiente di prova ed esplora orario, mappa tavoli e configurazione.",
       credentialsLabel: "Credenziali di accesso",
       userLabel: "Utente",
       passwordLabel: "Password",
       copyUserToast: "Utente",
       copyPasswordToast: "Password",
-      cta: "Accedi alla demo",
-      note: "La demo si aprirà in una nuova scheda. Usa le credenziali qui sopra per effettuare il login.",
+      cta: "Apri ambiente demo",
+      note: "Si aprirà in una nuova scheda. Usa le credenziali qui sopra per accedere.",
     },
   } as const;
 
@@ -88,32 +88,30 @@ const DemoModal = ({ open, onOpenChange }: DemoModalProps) => {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[480px]">
+      <DialogContent className="sm:max-w-[460px] rounded-2xl">
         <DialogHeader>
-          <DialogTitle className="text-2xl">{t.title}</DialogTitle>
-          <DialogDescription className="text-base">
-            {t.description}
-          </DialogDescription>
+          <DialogTitle className="text-2xl font-bold">{t.title}</DialogTitle>
+          <DialogDescription className="text-sm sm:text-base">{t.description}</DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-4 py-4">
-          <div className="p-4 rounded-xl bg-foreground/5 border border-border/50 space-y-3">
-            <p className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">
+        <div className="space-y-4 py-2">
+          <div className="p-4 rounded-2xl bg-background border border-border/80 space-y-3">
+            <p className="text-[11px] font-mono-ui font-semibold text-muted-foreground uppercase tracking-wider">
               {t.credentialsLabel}
             </p>
 
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                 <User className="w-4 h-4 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs text-muted-foreground">{t.userLabel}</p>
-                <p className="font-mono text-sm font-medium truncate">{DEMO_EMAIL}</p>
+                <p className="font-mono-ui text-sm font-medium truncate">{DEMO_EMAIL}</p>
               </div>
               <Button
                 variant="ghost"
                 size="icon"
-                className="flex-shrink-0 h-8 w-8"
+                className="shrink-0 h-8 w-8"
                 onClick={() => copyToClipboard(DEMO_EMAIL, t.copyUserToast)}
               >
                 <Copy className="w-3.5 h-3.5" />
@@ -121,17 +119,17 @@ const DemoModal = ({ open, onOpenChange }: DemoModalProps) => {
             </div>
 
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
                 <Lock className="w-4 h-4 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs text-muted-foreground">{t.passwordLabel}</p>
-                <p className="font-mono text-sm font-medium">{DEMO_PASSWORD}</p>
+                <p className="font-mono-ui text-sm font-medium">{DEMO_PASSWORD}</p>
               </div>
               <Button
                 variant="ghost"
                 size="icon"
-                className="flex-shrink-0 h-8 w-8"
+                className="shrink-0 h-8 w-8"
                 onClick={() => copyToClipboard(DEMO_PASSWORD, t.copyPasswordToast)}
               >
                 <Copy className="w-3.5 h-3.5" />
@@ -140,16 +138,14 @@ const DemoModal = ({ open, onOpenChange }: DemoModalProps) => {
           </div>
 
           <Button
-            className="w-full bg-gradient-primary hover:opacity-90 h-12 text-base"
-            onClick={() => window.open(DEMO_URL, "_blank")}
+            className="w-full rounded-full bg-primary hover:bg-primary-dark text-primary-foreground h-11 text-sm font-semibold shadow-soft"
+            onClick={() => window.open(DEMO_URL, "_blank", "noopener,noreferrer")}
           >
-            <ExternalLink className="w-5 h-5 mr-2" />
+            <ExternalLink className="w-4 h-4 mr-2" />
             {t.cta}
           </Button>
 
-          <p className="text-xs text-center text-muted-foreground">
-            {t.note}
-          </p>
+          <p className="text-xs text-center text-muted-foreground">{t.note}</p>
         </div>
       </DialogContent>
     </Dialog>

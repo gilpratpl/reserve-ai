@@ -2,110 +2,75 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Reserbot Design System — Warm Hospitality Stone + Terracotta Accent */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 20 14% 15%;
+    --background: 36 24% 96%;
+    --foreground: 20 14% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 20 14% 15%;
+    --card-foreground: 20 14% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 14% 15%;
+    --popover-foreground: 20 14% 11%;
 
-    /* Coral/Orange primary inspired by Reserbot brand */
-    --primary: 18 75% 55%;
+    /* Terracotta primary matching reserbot.ndxai.eu (#DA622F) */
+    --primary: 18 70% 52%;
     --primary-foreground: 0 0% 100%;
-    --primary-light: 18 75% 65%;
-    --primary-dark: 18 75% 45%;
+    --primary-light: 18 76% 62%;
+    --primary-dark: 18 72% 42%;
 
-    --secondary: 20 8% 96%;
-    --secondary-foreground: 20 14% 15%;
+    --secondary: 34 18% 91%;
+    --secondary-foreground: 20 14% 14%;
 
-    --muted: 20 8% 96%;
-    --muted-foreground: 20 8% 45%;
+    --muted: 34 16% 92%;
+    --muted-foreground: 24 8% 42%;
 
-    --accent: 18 90% 60%;
+    --accent: 18 70% 52%;
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 78% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 20 10% 90%;
-    --input: 20 10% 90%;
-    --ring: 18 75% 55%;
+    --border: 32 16% 87%;
+    --input: 32 16% 84%;
+    --ring: 18 70% 52%;
 
-    --radius: 0.75rem;
+    --radius: 0.85rem;
 
-    /* Gradient tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(18 75% 55%), hsl(18 90% 60%));
-    --gradient-soft: linear-gradient(180deg, hsl(0 0% 100%), hsl(20 8% 98%));
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(18 70% 52%), hsl(14 78% 46%));
+    --gradient-soft: linear-gradient(180deg, hsl(36 24% 96%), hsl(34 22% 93%));
 
     /* Shadows */
-    --shadow-soft: 0 4px 24px -2px hsla(18 75% 55% / 0.12);
-    --shadow-medium: 0 8px 32px -4px hsla(18 75% 55% / 0.2);
+    --shadow-soft: 0 2px 16px -2px hsla(20 18% 12% / 0.06), 0 1px 3px hsla(20 18% 12% / 0.04);
+    --shadow-medium: 0 12px 36px -8px hsla(20 18% 12% / 0.12), 0 4px 12px -2px hsla(18 70% 52% / 0.08);
 
-    /* Transitions */
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .dark {
-    --background: 20 14% 8%;
-    --foreground: 0 0% 98%;
-
-    --card: 20 14% 10%;
-    --card-foreground: 0 0% 98%;
-
-    --popover: 20 14% 10%;
-    --popover-foreground: 0 0% 98%;
-
-    --primary: 18 75% 55%;
-    --primary-foreground: 0 0% 100%;
-    --primary-light: 18 75% 65%;
-    --primary-dark: 18 75% 45%;
-
-    --secondary: 20 14% 14%;
-    --secondary-foreground: 0 0% 98%;
-
-    --muted: 20 14% 14%;
-    --muted-foreground: 20 8% 60%;
-
-    --accent: 18 90% 60%;
-    --accent-foreground: 0 0% 100%;
-
-    --destructive: 0 62.8% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 20 14% 18%;
-    --input: 20 14% 18%;
-    --ring: 18 75% 55%;
-
-    --gradient-primary: linear-gradient(135deg, hsl(18 75% 55%), hsl(18 90% 60%));
-    --gradient-soft: linear-gradient(180deg, hsl(20 14% 8%), hsl(20 14% 10%));
-
-    --shadow-soft: 0 4px 24px -2px hsla(18 75% 55% / 0.2);
-    --shadow-medium: 0 8px 32px -4px hsla(18 75% 55% / 0.3);
+  html {
+    scroll-behavior: smooth;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/15 selection:text-foreground;
   }
 }
 
-@layer base {
-  .font-brand {
-    font-family: "Orbitron", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    letter-spacing: 0.08em;
-    text-transform: lowercase;
+@layer utilities {
+  .font-mono-ui {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .surface-card {
+    @apply bg-card border border-border/80 shadow-soft;
   }
 }

@@ -1,4 +1,4 @@
-import { Smartphone, Settings, Zap, TrendingUp } from "lucide-react";
+import { CheckCircle2, Settings2, Zap } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const HowItWorks = () => {
@@ -6,163 +6,158 @@ const HowItWorks = () => {
 
   const copy = {
     es: {
-      titleLine1: "Te lo implementamos con",
-      titleLine2: "nuestros expertos",
-      subtitle: "Nuestro sistema se integra sin complicaciones.",
+      eyebrow: "Implementación llave en mano",
+      titleStart: "En marcha en",
+      titleAccent: "48 horas,",
+      titleEnd: "sin complicaciones",
+      subtitle: "Nuestro equipo configura tu restaurante contigo paso a paso.",
       steps: [
         {
-          title: "1. Crea tu cuenta",
+          num: "01",
+          title: "Configuramos tu sala y reglas",
           description:
-            "Contacta con nosotros para crear tu cuenta.",
+            "Cargamos tu plano de mesas, horarios, turnos, carta y políticas de depósito junto a ti.",
         },
         {
-          title: "2. Personaliza tu bot",
+          num: "02",
+          title: "Activamos WhatsApp y teléfono",
           description:
-            "Configura las mesas, horarios y mensajes. El bot aprende las características específicas de tu restaurante.",
+            "Tu bot empieza a atender consultas y confirmar reservas 24/7 con el tono propio de tu restaurante.",
         },
         {
-          title: "3. Activa y automatiza",
+          num: "03",
+          title: "Controlas y optimizas el servicio",
           description:
-            "Tu bot empieza a recibir reservas inmediatamente. Funciona 24/7 sin necesidad de supervisión.",
-        },
-        {
-          title: "4. Gestiona y optimiza",
-          description:
-            "Usa el dashboard para visualizar reservas, optimizar disponibilidad y obtener insights de tu negocio.",
-        },
-      ],
-    },
-    en: {
-      titleLine1: "We implement it with",
-      titleLine2: "our experts",
-      subtitle: "Our system integrates without friction.",
-      steps: [
-        {
-          title: "1. Create your account",
-          description:
-            "Contact us to create your account.",
-        },
-        {
-          title: "2. Customize your bot",
-          description:
-            "Configure tables, opening hours and messages. The bot learns your restaurant’s specific rules.",
-        },
-        {
-          title: "3. Activate and automate",
-          description:
-            "Your bot starts receiving reservations immediately. It works 24/7 with no supervision needed.",
-        },
-        {
-          title: "4. Manage and optimize",
-          description:
-            "Use the dashboard to visualize bookings, optimize availability and get business insights.",
+            "Gestiona la sala en tiempo real desde cualquier dispositivo, reduce no-shows y fideliza clientes.",
         },
       ],
     },
     ca: {
-      titleLine1: "T'ho implementem amb",
-      titleLine2: "els nostres experts",
-      subtitle:
-        "El nostre sistema s’integra sense complicacions.",
+      eyebrow: "Implementació clau en mà",
+      titleStart: "En marxa en",
+      titleAccent: "48 hores,",
+      titleEnd: "sense complicacions",
+      subtitle: "El nostre equip configura el teu restaurant amb tu pas a pas.",
       steps: [
         {
-          title: "1. Creació del teu compte	",
+          num: "01",
+          title: "Configurem la sala i les regles",
           description:
-            "Contacta amb nosaltres per crear el teu compte.",
+            "Carreguem el teu plànol de taules, horaris, torns, carta i polítiques de dipòsit amb tu.",
         },
         {
-          title: "2. Personalitza el bot",
+          num: "02",
+          title: "Activem WhatsApp i telèfon",
           description:
-            "Configura taules, horaris i missatges. El bot aprèn les característiques específiques del teu restaurant.",
+            "El teu bot comença a atendre consultes i confirmar reserves 24/7 amb el to propi del teu local.",
         },
         {
-          title: "3. Activa i automatitza",
+          num: "03",
+          title: "Controles i optimitzes el servei",
           description:
-            "El bot comença a rebre reserves immediatament. Funciona 24/7 sense necessitat de supervisió.",
+            "Gestiona la sala en temps real des de qualsevol dispositiu, redueix no-shows i fidelitza clients.",
+        },
+      ],
+    },
+    en: {
+      eyebrow: "Turnkey onboarding",
+      titleStart: "Live in",
+      titleAccent: "48 hours,",
+      titleEnd: "zero friction",
+      subtitle: "Our team configures your restaurant with you from day one.",
+      steps: [
+        {
+          num: "01",
+          title: "We configure your dining room",
+          description:
+            "We set up your floor plan, opening hours, shifts, menu, and deposit rules together with you.",
         },
         {
-          title: "4. Gestiona i optimitza",
+          num: "02",
+          title: "Activate WhatsApp & phone",
           description:
-            "Utilitza el dashboard per visualitzar reserves, optimitzar disponibilitat i obtenir insights del negoci.",
+            "Your AI host starts answering questions and confirming bookings 24/7 in your restaurant's voice.",
+        },
+        {
+          num: "03",
+          title: "Run a calmer, fuller service",
+          description:
+            "Track tables live from any device, cut no-shows, and grow repeat guests automatically.",
         },
       ],
     },
     it: {
-      titleLine1: "Lo implementiamo con",
-      titleLine2: "i nostri esperti",
-      subtitle:
-        "Il sistema si integra senza complicazioni.",
+      eyebrow: "Implementazione chiavi in mano",
+      titleStart: "Operativo in",
+      titleAccent: "48 ore,",
+      titleEnd: "senza complicazioni",
+      subtitle: "Il nostro team configura il tuo ristorante insieme a te passo dopo passo.",
       steps: [
         {
-          title: "1. Crea il tuo account",
+          num: "01",
+          title: "Configuriamo sala e regole",
           description:
-            "Contacta con noi per creare il tuo account.",
+            "Carichiamo mappa tavoli, orari, turni, menù e politiche di deposito insieme a te.",
         },
         {
-          title: "2. Personalizza il bot",
+          num: "02",
+          title: "Attiviamo WhatsApp e telefono",
           description:
-            "Configura tavoli, orari e messaggi. Il bot impara le regole specifiche del tuo ristorante.",
+            "Il bot inizia a rispondere e confermare prenotazioni 24/7 con lo stile del tuo locale.",
         },
         {
-          title: "3. Attiva e automatizza",
+          num: "03",
+          title: "Controlli e ottimizzi il servizio",
           description:
-            "Il bot inizia subito a ricevere prenotazioni. Funziona 24/7 senza supervisione.",
-        },
-        {
-          title: "4. Gestisci e ottimizza",
-          description:
-            "Usa il dashboard per visualizzare le prenotazioni, ottimizzare la disponibilità e ottenere insight sul business.",
+            "Gestisci la sala in tempo reale da qualsiasi dispositivo, riduci i no-show e fidelizza i clienti.",
         },
       ],
     },
   } as const;
 
   const t = copy[language];
-
-  const steps = [
-    { icon: Smartphone, title: t.steps[0].title, description: t.steps[0].description },
-    { icon: Settings, title: t.steps[1].title, description: t.steps[1].description },
-    { icon: Zap, title: t.steps[2].title, description: t.steps[2].description },
-    { icon: TrendingUp, title: t.steps[3].title, description: t.steps[3].description },
-  ];
+  const icons = [Settings2, Zap, CheckCircle2];
 
   return (
-    <section className="py-16 sm:py-24 px-4 bg-background">
+    <section className="py-20 md:py-28 border-t border-border/60" id="how">
       <div className="container mx-auto">
-        {/* Section header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight mb-4">
-            {t.titleLine1}
-            <span className="block mt-2 bg-gradient-primary bg-clip-text text-transparent">
-              {t.titleLine2}
-            </span>
+        <div className="max-w-2xl mb-14">
+          <div className="text-xs font-mono-ui uppercase tracking-widest text-primary font-semibold mb-3">
+            {t.eyebrow}
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
+            {t.titleStart}{" "}
+            <span className="text-primary">{t.titleAccent}</span>{" "}
+            {t.titleEnd}
           </h2>
-          <p className="text-xl text-muted-foreground">
-            {t.subtitle}
-          </p>
+          <p className="text-base sm:text-lg text-muted-foreground mt-4">{t.subtitle}</p>
         </div>
 
-        {/* Steps */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-          {steps.map((step, index) => (
-            <div key={index} className="relative">
-              {/* Connector line */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-16 left-[calc(50%+2rem)] w-[calc(100%-2rem)] h-0.5 bg-gradient-to-r from-primary/50 to-transparent" />
-              )}
-              
-              <div className="relative space-y-4 text-center">
-                {/* Icon */}
-                <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-primary flex items-center justify-center shadow-soft">
-                  <step.icon className="w-8 h-8 text-white" />
+        <div className="grid md:grid-cols-3 gap-6">
+          {t.steps.map((step, index) => {
+            const Icon = icons[index];
+            return (
+              <div
+                key={step.num}
+                className="rounded-2xl bg-card border border-border/90 p-7 shadow-soft flex flex-col justify-between"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="font-mono-ui text-sm font-semibold text-muted-foreground/70">
+                      {step.num}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground mb-2.5">{step.title}</h3>
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {step.description}
+                  </p>
                 </div>
-
-                {/* Content */}
-                <h3 className="text-xl font-semibold">{step.title}</h3>
-                <p className="text-muted-foreground">{step.description}</p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

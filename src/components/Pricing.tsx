@@ -1,12 +1,9 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { Check, X, Sparkles } from "lucide-react";
+import { Check, Sparkles, X } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import RequestDemoModal from "@/components/RequestDemoModal";
 
 interface PricingProps {
-  onDemoClick?: () => void;
+  onSelectPlan?: (planName: string) => void;
 }
 
 interface PlanFeature {
@@ -14,424 +11,360 @@ interface PlanFeature {
   included: boolean;
 }
 
-const Pricing = ({ onDemoClick }: PricingProps) => {
+const Pricing = ({ onSelectPlan }: PricingProps) => {
   const { language } = useLanguage();
-  const [requestDemoOpen, setRequestDemoOpen] = useState(false);
 
   const copy = {
     es: {
-      title: "Precios simples y transparentes",
-      subtitle:
-        "Elige el plan perfecto para tu restaurante. Sin costes ocultos, cancela cuando quieras.",
+      eyebrow: "Planes transparentes",
+      titleStart: "Precios",
+      titleAccent: "simples,",
+      titleEnd: "sin permanencia",
+      subtitle: "Sin costes ocultos ni comisiones por comensal. Cancela cuando quieras.",
       perMonth: "/mes",
+      trialUnit: "· 14 días",
       popularTag: "Más popular",
       plans: [
         {
-          name: "Gratuito",
-          description: "Para descubrir la plataforma",
-          cta: "Empezar gratis",
-          features: [
-            "Dashboard básico",
-            "Soporte por email",
-            "Bot de WhatsApp conversacional",
-            "Asistente telefónico",
-            "Recordatorios automáticos",
-          ],
-        },
-        {
           name: "Prueba 14 días",
-          description: "Prueba todo durante 2 semanas",
-          cta: "Probar gratis",
+          price: "0",
+          unit: "trial",
+          description: "Prueba la plataforma completa durante 2 semanas",
+          cta: "Empezar prueba gratis",
+          popular: false,
           features: [
-            "Bot WhatsApp",
-            "Dashboard completo",
-            "Confirmaciones automáticas",
-            "Recordatorios inteligentes",
-            "Sin compromiso ni tarjeta",
-            "Soporte prioritario 24/7",
-            "Bot de llamadas telefónicas",
-          ],
+            { text: "Bot de WhatsApp 24/7", included: true },
+            { text: "Dashboard completo y plano de mesas", included: true },
+            { text: "Confirmaciones y recordatorios automáticos", included: true },
+            { text: "Sin compromiso ni tarjeta", included: true },
+            { text: "Depósitos anti no-show", included: false },
+            { text: "Bot de llamadas telefónicas", included: false },
+          ] as PlanFeature[],
         },
         {
           name: "Professional",
-          description: "Para restaurantes consolidados",
-          cta: "Ver demo",
+          price: "55",
+          unit: "month",
+          description: "Ideal para restaurantes consolidados",
+          cta: "Solicitar Professional",
+          popular: true,
           features: [
-            "Bot WhatsApp",
-            "Dashboard completo",
-            "Soporte prioritario 24/7",
-            "Confirmaciones automáticas",
-            "Recordatorios inteligentes",
-            "Informes avanzados",
-            "Multiidioma",
-            "Bot de llamadas telefónicas",
-          ],
+            { text: "Bot de WhatsApp 24/7 multiidioma", included: true },
+            { text: "Dashboard completo y plano visual", included: true },
+            { text: "Confirmaciones y recordatorios inteligentes", included: true },
+            { text: "Depósitos anti no-show y analítica avanzada", included: true },
+            { text: "Soporte prioritario 24/7", included: true },
+            { text: "Bot de llamadas telefónicas", included: false },
+          ] as PlanFeature[],
         },
         {
           name: "Enterprise",
-          description: "Professional + bot de llamadas telefónicas",
-          cta: "Ver demo",
+          price: "120",
+          unit: "month",
+          description: "Todo Professional + asistente de voz y multi-local",
+          cta: "Solicitar Enterprise",
+          popular: false,
           features: [
-            "Bot WhatsApp",
-            "Bot de llamadas telefónicas",
-            "Multi-restaurante",
-            "Dashboard completo",
-            "Soporte prioritario 24/7",
-            "Confirmaciones automáticas",
-            "Recordatorios inteligentes",
-            "Informes avanzados",
-            "Multiidioma",
-          ],
+            { text: "Todo lo incluido en Professional", included: true },
+            { text: "Bot de llamadas telefónicas con IA", included: true },
+            { text: "Gestión multi-restaurante", included: true },
+            { text: "Depósitos anti no-show y CRM avanzado", included: true },
+            { text: "Onboarding dedicado con nuestro equipo", included: true },
+            { text: "Soporte prioritario 24/7", included: true },
+          ] as PlanFeature[],
         },
       ],
     },
-  
-    en: {
-      title: "Simple, transparent pricing",
-      subtitle:
-        "Choose the perfect plan for your restaurant. No hidden fees, cancel anytime.",
-      perMonth: "/month",
-      popularTag: "Most popular",
-      plans: [
-        {
-          name: "Free",
-          description: "To discover the platform",
-          cta: "Start for free",
-          features: [
-            "Basic dashboard",
-            "Email support",
-            "Conversational WhatsApp bot",
-            "Phone assistant",
-            "Automatic reminders",
-          ],
-        },
-        {
-          name: "14-day trial",
-          description: "Try everything for 2 weeks",
-          cta: "Try for free",
-          features: [
-            "WhatsApp bot",
-            "Full dashboard",
-            "Automatic confirmations",
-            "Smart reminders",
-            "No commitment or card required",
-            "Priority support 24/7",
-            "Phone call bot",
-          ],
-        },
-        {
-          name: "Professional",
-          description: "For established restaurants",
-          cta: "View demo",
-          features: [
-            "WhatsApp bot",
-            "Full dashboard",
-            "Priority support 24/7",
-            "Automatic confirmations",
-            "Smart reminders",
-            "Advanced reports",
-            "Multi-language",
-            "Phone call bot",
-          ],
-        },
-        {
-          name: "Enterprise",
-          description: "Professional + phone call bot",
-          cta: "View demo",
-          features: [
-            "WhatsApp bot",
-            "Phone call bot",
-            "Multi-restaurant",
-            "Full dashboard",
-            "Priority support 24/7",
-            "Automatic confirmations",
-            "Smart reminders",
-            "Advanced reports",
-            "Multi-language",
-          ],
-        },
-      ],
-    },
-  
     ca: {
-      title: "Preus simples i transparents",
-      subtitle:
-        "Tria el pla perfecte per al teu restaurant. Sense costos ocults, cancel·la quan vulguis.",
+      eyebrow: "Plans transparents",
+      titleStart: "Preus",
+      titleAccent: "simples,",
+      titleEnd: "sense permanència",
+      subtitle: "Sense costos ocults ni comissions per comensal. Cancel·la quan vulguis.",
       perMonth: "/mes",
+      trialUnit: "· 14 dies",
       popularTag: "Més popular",
       plans: [
         {
-          name: "Gratuït",
-          description: "Per descobrir la plataforma",
-          cta: "Començar gratis",
-          features: [
-            "Dashboard bàsic",
-            "Suport per correu",
-            "Bot de WhatsApp conversacional",
-            "Assistent telefònic",
-            "Recordatoris automàtics",
-          ],
-        },
-        {
           name: "Prova 14 dies",
-          description: "Prova-ho tot durant 2 setmanes",
-          cta: "Provar gratis",
+          price: "0",
+          unit: "trial",
+          description: "Prova la plataforma completa durant 2 setmanes",
+          cta: "Començar prova gratis",
+          popular: false,
           features: [
-            "Bot WhatsApp",
-            "Dashboard complet",
-            "Confirmacions automàtiques",
-            "Recordatoris intel·ligents",
-            "Sense compromís ni targeta",
-            "Suport prioritari 24/7",
-            "Bot trucades telefòniques",
-          ],
+            { text: "Bot de WhatsApp 24/7", included: true },
+            { text: "Dashboard complet i plànol de taules", included: true },
+            { text: "Confirmacions i recordatoris automàtics", included: true },
+            { text: "Sense compromís ni targeta", included: true },
+            { text: "Dipòsits anti no-show", included: false },
+            { text: "Bot de trucades telefòniques", included: false },
+          ] as PlanFeature[],
         },
         {
           name: "Professional",
-          description: "Per a restaurants consolidats",
-          cta: "Veure demo",
+          price: "55",
+          unit: "month",
+          description: "Ideal per a restaurants consolidats",
+          cta: "Sol·licitar Professional",
+          popular: true,
           features: [
-            "Bot WhatsApp",
-            "Dashboard complet",
-            "Suport prioritari 24/7",
-            "Confirmacions automàtiques",
-            "Recordatoris intel·ligents",
-            "Informes avançats",
-            "Multiidioma",
-            "Bot trucades telefòniques",
-          ],
+            { text: "Bot de WhatsApp 24/7 multiidioma", included: true },
+            { text: "Dashboard complet i plànol visual", included: true },
+            { text: "Confirmacions i recordatoris intel·ligents", included: true },
+            { text: "Dipòsits anti no-show i analítica avançada", included: true },
+            { text: "Suport prioritari 24/7", included: true },
+            { text: "Bot de trucades telefòniques", included: false },
+          ] as PlanFeature[],
         },
         {
           name: "Enterprise",
-          description: "Professional + bot trucades telefòniques",
-          cta: "Veure demo",
+          price: "120",
+          unit: "month",
+          description: "Tot Professional + assistent de veu i multi-local",
+          cta: "Sol·licitar Enterprise",
+          popular: false,
           features: [
-            "Bot WhatsApp",
-            "Bot trucades telefòniques",
-            "Multi-restaurant",
-            "Dashboard complet",
-            "Suport prioritari 24/7",
-            "Confirmacions automàtiques",
-            "Recordatoris intel·ligents",
-            "Informes avançats",
-            "Multiidioma",
-          ],
+            { text: "Tot el que inclou Professional", included: true },
+            { text: "Bot de trucades telefòniques amb IA", included: true },
+            { text: "Gestió multi-restaurant", included: true },
+            { text: "Dipòsits anti no-show i CRM avançat", included: true },
+            { text: "Onboarding dedicat amb el nostre equip", included: true },
+            { text: "Suport prioritari 24/7", included: true },
+          ] as PlanFeature[],
         },
       ],
     },
-  
-    it: {
-      title: "Prezzi semplici e trasparenti",
-      subtitle:
-        "Scegli il piano perfetto per il tuo ristorante. Nessun costo nascosto, annulla quando vuoi.",
-      perMonth: "/mese",
-      popularTag: "Più popolare",
+    en: {
+      eyebrow: "Transparent pricing",
+      titleStart: "Simple",
+      titleAccent: "pricing,",
+      titleEnd: "no lock-in",
+      subtitle: "No hidden fees and zero per-cover commissions. Cancel anytime.",
+      perMonth: "/mo",
+      trialUnit: "· 14 days",
+      popularTag: "Most popular",
       plans: [
         {
-          name: "Gratuito",
-          description: "Per scoprire la piattaforma",
-          cta: "Inizia gratis",
+          name: "14-day Trial",
+          price: "0",
+          unit: "trial",
+          description: "Test the full platform for 2 weeks",
+          cta: "Start free trial",
+          popular: false,
           features: [
-            "Dashboard di base",
-            "Supporto via email",
-            "Bot WhatsApp conversazionale",
-            "Assistente telefonico",
-            "Promemoria automatici",
-          ],
-        },
-        {
-          name: "Prova 14 giorni",
-          description: "Prova tutto per 2 settimane",
-          cta: "Prova gratis",
-          features: [
-            "Bot WhatsApp",
-            "Dashboard completo",
-            "Conferme automatiche",
-            "Promemoria intelligenti",
-            "Nessun impegno né carta richiesta",
-            "Supporto prioritario 24/7",
-            "Bot di chiamate telefoniche",
-          ],
+            { text: "24/7 WhatsApp AI bot", included: true },
+            { text: "Full dashboard & visual floor plan", included: true },
+            { text: "Automated confirmations & reminders", included: true },
+            { text: "No commitment or credit card", included: true },
+            { text: "Anti no-show deposits", included: false },
+            { text: "AI phone voice assistant", included: false },
+          ] as PlanFeature[],
         },
         {
           name: "Professional",
-          description: "Per ristoranti consolidati",
-          cta: "Guarda la demo",
+          price: "55",
+          unit: "month",
+          description: "Built for established restaurants",
+          cta: "Choose Professional",
+          popular: true,
           features: [
-            "Bot WhatsApp",
-            "Dashboard completo",
-            "Supporto prioritario 24/7",
-            "Conferme automatiche",
-            "Promemoria intelligenti",
-            "Report avanzati",
-            "Multilingua",
-            "Bot di chiamate telefoniche",
-          ],
+            { text: "Multilingual 24/7 WhatsApp bot", included: true },
+            { text: "Full dashboard & visual floor plan", included: true },
+            { text: "Smart confirmations & reminders", included: true },
+            { text: "Anti no-show deposits & analytics", included: true },
+            { text: "Priority 24/7 support", included: true },
+            { text: "AI phone voice assistant", included: false },
+          ] as PlanFeature[],
         },
         {
           name: "Enterprise",
-          description: "Professional + bot di chiamate telefoniche",
-          cta: "Guarda la demo",
+          price: "120",
+          unit: "month",
+          description: "Everything in Professional + Voice AI & multi-venue",
+          cta: "Choose Enterprise",
+          popular: false,
           features: [
-            "Bot WhatsApp",
-            "Bot di chiamate telefoniche",
-            "Multi-ristorante",
-            "Dashboard completo",
-            "Supporto prioritario 24/7",
-            "Conferme automatiche",
-            "Promemoria intelligenti",
-            "Report avanzati",
-            "Multilingua",
-          ],
+            { text: "Everything in Professional", included: true },
+            { text: "AI phone call assistant", included: true },
+            { text: "Multi-restaurant management", included: true },
+            { text: "Anti no-show deposits & guest CRM", included: true },
+            { text: "Dedicated onboarding with our team", included: true },
+            { text: "Priority 24/7 support", included: true },
+          ] as PlanFeature[],
+        },
+      ],
+    },
+    it: {
+      eyebrow: "Piani trasparenti",
+      titleStart: "Prezzi",
+      titleAccent: "chiari,",
+      titleEnd: "senza vincoli",
+      subtitle: "Nessun costo nascosto né commissioni a coperto. Disdici quando vuoi.",
+      perMonth: "/mese",
+      trialUnit: "· 14 giorni",
+      popularTag: "Più scelto",
+      plans: [
+        {
+          name: "Prova 14 giorni",
+          price: "0",
+          unit: "trial",
+          description: "Prova la piattaforma completa per 2 settimane",
+          cta: "Inizia prova gratis",
+          popular: false,
+          features: [
+            { text: "Bot WhatsApp 24/7", included: true },
+            { text: "Dashboard completo e mappa tavoli", included: true },
+            { text: "Conferme e promemoria automatici", included: true },
+            { text: "Nessun impegno né carta", included: true },
+            { text: "Depositi anti no-show", included: false },
+            { text: "Bot di chiamate telefoniche", included: false },
+          ] as PlanFeature[],
+        },
+        {
+          name: "Professional",
+          price: "55",
+          unit: "month",
+          description: "Ideale per ristoranti consolidati",
+          cta: "Richiedi Professional",
+          popular: true,
+          features: [
+            { text: "Bot WhatsApp 24/7 multilingua", included: true },
+            { text: "Dashboard completo e mappa visiva", included: true },
+            { text: "Conferme e promemoria intelligenti", included: true },
+            { text: "Depositi anti no-show e analitica avanzata", included: true },
+            { text: "Supporto prioritario 24/7", included: true },
+            { text: "Bot di chiamate telefoniche", included: false },
+          ] as PlanFeature[],
+        },
+        {
+          name: "Enterprise",
+          price: "120",
+          unit: "month",
+          description: "Tutto Professional + assistente vocale e multi-locale",
+          cta: "Richiedi Enterprise",
+          popular: false,
+          features: [
+            { text: "Tutto ciò che include Professional", included: true },
+            { text: "Bot di chiamate telefoniche con IA", included: true },
+            { text: "Gestione multi-ristorante", included: true },
+            { text: "Depositi anti no-show e CRM avanzato", included: true },
+            { text: "Onboarding dedicato con il nostro team", included: true },
+            { text: "Supporto prioritario 24/7", included: true },
+          ] as PlanFeature[],
         },
       ],
     },
   } as const;
-  
+
   const t = copy[language];
 
-  const plans = [
-    {
-      name: t.plans[1].name,
-      price: "0",
-      description: t.plans[1].description,
-      features: [
-        { text: t.plans[1].features[0], included: true },
-        { text: t.plans[1].features[1], included: true },
-        { text: t.plans[1].features[2], included: true },
-        { text: t.plans[1].features[3], included: true },
-        { text: t.plans[1].features[4], included: true },
-        { text: t.plans[1].features[5], included: false },
-        { text: t.plans[1].features[6], included: false },
-        ] as PlanFeature[],
-      cta: t.plans[1].cta,
-      popular: false,
-      isDemoRequest: false,
-    },
-    {
-      name: t.plans[2].name,
-      price: "55",
-      description: t.plans[2].description,
-      features: [
-        { text: t.plans[2].features[0], included: true },
-        { text: t.plans[2].features[1], included: true },
-        { text: t.plans[2].features[2], included: true },
-        { text: t.plans[2].features[3], included: true },
-        { text: t.plans[2].features[4], included: true },
-        { text: t.plans[2].features[5], included: true },
-        { text: t.plans[2].features[6], included: true },
-        { text: t.plans[2].features[7], included: false },
-      ] as PlanFeature[],
-      cta: t.plans[2].cta,
-      popular: true,
-      isDemoRequest: true,
-    },
-    {
-      name: t.plans[3].name,
-      price: "120",
-      description: t.plans[3].description,
-      features: [
-        { text: t.plans[3].features[0], included: true },
-        { text: t.plans[3].features[1], included: true },
-        { text: t.plans[3].features[3], included: true },
-        { text: t.plans[3].features[4], included: true },
-        { text: t.plans[3].features[5], included: true },
-        { text: t.plans[3].features[6], included: true },
-        { text: t.plans[3].features[7], included: true },
-        { text: t.plans[3].features[8], included: true },
-      ] as PlanFeature[],
-      cta: t.plans[3].cta,
-      popular: false,
-      isDemoRequest: true,
-    }
-  ];
-
   return (
-    <section className="py-16 sm:py-24 px-4 bg-gradient-soft" id="pricing">
+    <section className="py-20 md:py-28 border-t border-border/60" id="pricing">
       <div className="container mx-auto">
-        {/* Section header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            {t.title}
+        <div className="max-w-2xl mb-14">
+          <div className="text-xs font-mono-ui uppercase tracking-widest text-primary font-semibold mb-3">
+            {t.eyebrow}
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
+            {t.titleStart}{" "}
+            <span className="text-primary">{t.titleAccent}</span>{" "}
+            {t.titleEnd}
           </h2>
-          <p className="text-xl text-muted-foreground">
-            {t.subtitle}
-          </p>
+          <p className="text-base sm:text-lg text-muted-foreground mt-4">{t.subtitle}</p>
         </div>
 
-        {/* Pricing cards */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-          {plans.map((plan, index) => (
-            <Card
-              key={index}
-              className={`relative p-6 ${plan.popular
-                ? 'border-2 border-primary shadow-medium scale-105'
-                : 'border-border/50'
-                }`}
+        <div className="grid md:grid-cols-3 gap-6 items-stretch">
+          {t.plans.map((plan) => (
+            <div
+              key={plan.name}
+              className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all ${
+                plan.popular
+                  ? "bg-foreground text-background border-2 border-foreground shadow-medium"
+                  : "bg-card text-foreground border border-border/90 shadow-soft"
+              }`}
             >
               {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <div className="px-4 py-1 bg-gradient-primary text-white text-sm font-semibold rounded-full flex items-center gap-1 shadow-medium">
-                    <Sparkles className="w-4 h-4" />
-                    {t.popularTag}
-                  </div>
+                <div className="inline-flex items-center gap-1.5 self-start px-3 py-1 rounded-full bg-primary text-primary-foreground text-xs font-semibold mb-5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {t.popularTag}
                 </div>
               )}
 
-              <div className="space-y-5">
+              <div className="space-y-6">
                 <div>
                   <h3 className="text-xl font-bold">{plan.name}</h3>
-                  <p className="text-muted-foreground text-sm mt-1">{plan.description}</p>
+                  <p
+                    className={`text-sm mt-1.5 ${
+                      plan.popular ? "text-background/70" : "text-muted-foreground"
+                    }`}
+                  >
+                    {plan.description}
+                  </p>
                 </div>
 
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-bold">{plan.price}€</span>
-                  <span className="text-muted-foreground text-sm">{t.perMonth}</span>
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-mono-ui text-4xl sm:text-5xl font-bold tracking-tight">
+                    {plan.price}€
+                  </span>
+                  <span
+                    className={`text-sm ${
+                      plan.popular ? "text-background/70" : "text-muted-foreground"
+                    }`}
+                  >
+                    {plan.unit === "trial" ? t.trialUnit : t.perMonth}
+                  </span>
                 </div>
 
                 <Button
-                  className={`w-full h-11 ${plan.popular
-                    ? 'bg-gradient-primary hover:opacity-90 shadow-soft'
-                    : ''
-                    }`}
-                  variant={plan.popular ? 'default' : 'outline'}
                   size="lg"
-                  onClick={plan.isDemoRequest ? () => setRequestDemoOpen(true) : onDemoClick}
+                  className={`w-full h-11 rounded-full font-semibold ${
+                    plan.popular
+                      ? "bg-primary hover:bg-primary-light text-primary-foreground"
+                      : "bg-foreground hover:bg-foreground/90 text-background"
+                  }`}
+                  onClick={() => onSelectPlan?.(plan.name)}
                 >
                   {plan.cta}
                 </Button>
 
-                <ul className="space-y-2.5 pt-3">
-                  {(plan.features as PlanFeature[]).map((feature, i) => (
-                    <li key={i} className="flex items-start gap-2">
+                <ul className="space-y-3 pt-2">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-sm">
                       {feature.included ? (
-                        <Check className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+                        <Check
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            plan.popular ? "text-primary-light" : "text-primary"
+                          }`}
+                        />
                       ) : (
-                        <X className="w-4 h-4 text-muted-foreground/50 flex-shrink-0 mt-0.5" />
+                        <X
+                          className={`w-4 h-4 shrink-0 mt-0.5 ${
+                            plan.popular ? "text-background/30" : "text-muted-foreground/40"
+                          }`}
+                        />
                       )}
-                      <span className={`text-sm ${feature.included ? 'text-foreground' : 'text-muted-foreground/60 line-through'}`}>
+                      <span
+                        className={
+                          feature.included
+                            ? plan.popular
+                              ? "text-background/90"
+                              : "text-foreground/90"
+                            : plan.popular
+                              ? "text-background/40 line-through"
+                              : "text-muted-foreground/50 line-through"
+                        }
+                      >
                         {feature.text}
                       </span>
                     </li>
                   ))}
                 </ul>
               </div>
-            </Card>
+            </div>
           ))}
         </div>
-
-        {/* Bottom note
-        <p className="text-center text-muted-foreground mt-12">
-          Todos los planes incluyen 14 días de prueba gratuita. No se requiere tarjeta de crédito.
-        </p>
-        */}
       </div>
-
-      <RequestDemoModal
-        open={requestDemoOpen}
-        onOpenChange={setRequestDemoOpen}
-        onSuccess={() => onDemoClick?.()}
-      />
     </section>
   );
 };

@@ -6,143 +6,148 @@ const Footer = () => {
   const copy = {
     es: {
       brandDescription:
-        "La solución de IA más avanzada para gestión de reservas en restaurantes. Automatiza, optimiza y crece.",
+        "Reservas automáticas con IA para restaurantes. WhatsApp, llamadas, plano de mesas y depósitos anti no-show.",
+      productBy: "Producto de",
       productLabel: "Producto",
       companyLabel: "Empresa",
-      linkFeatures: "Características",
+      linkFeatures: "Producto",
+      linkHow: "Cómo funciona",
       linkPricing: "Precios",
       linkContact: "Contacto",
-      bottomTextPrefix: "© 2025 Reserbot. Producto de",
+      linkLogin: "Acceder a la app",
+      bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". Todos los derechos reservados.",
     },
     en: {
       brandDescription:
-        "The most advanced AI solution for restaurant reservations. Automate, optimize and grow.",
+        "AI-powered restaurant bookings. WhatsApp, phone calls, visual floor plans, and anti no-show deposits.",
+      productBy: "A product by",
       productLabel: "Product",
       companyLabel: "Company",
-      linkFeatures: "Features",
+      linkFeatures: "Product",
+      linkHow: "How it works",
       linkPricing: "Pricing",
       linkContact: "Contact",
-      bottomTextPrefix: "© 2025 Reserbot. A product by",
+      linkLogin: "Open app",
+      bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". All rights reserved.",
     },
     ca: {
       brandDescription:
-        "La solució d’IA més avançada per a la gestió de reserves en restaurants. Automatitza, optimitza i creix.",
+        "Reserves automàtiques amb IA per a restaurants. WhatsApp, trucades, plànol de taules i dipòsits anti no-show.",
+      productBy: "Producte de",
       productLabel: "Producte",
       companyLabel: "Empresa",
-      linkFeatures: "Característiques",
+      linkFeatures: "Producte",
+      linkHow: "Com funciona",
       linkPricing: "Preus",
       linkContact: "Contacte",
-      bottomTextPrefix: "© 2025 Reserbot. Producte de",
+      linkLogin: "Accedir a l'app",
+      bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". Tots els drets reservats.",
     },
     it: {
       brandDescription:
-        "La soluzione IA più avanzata per la gestione delle prenotazioni nei ristoranti. Automatizza, ottimizza e cresci.",
+        "Prenotazioni automatiche con IA per ristoranti. WhatsApp, chiamate, mappa tavoli e depositi anti no-show.",
+      productBy: "Prodotto di",
       productLabel: "Prodotto",
       companyLabel: "Azienda",
-      linkFeatures: "Funzionalità",
+      linkFeatures: "Prodotto",
+      linkHow: "Come funziona",
       linkPricing: "Prezzi",
       linkContact: "Contatto",
-      bottomTextPrefix: "© 2025 Reserbot. Prodotto di",
+      linkLogin: "Accedi all'app",
+      bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". Tutti i diritti riservati.",
     },
   } as const;
 
   const t = copy[language];
 
-  const links = {
-    producto: [
-      { name: t.linkFeatures, href: "#features" },
-      { name: t.linkPricing, href: "#pricing" },
-    ],
-    empresa: [{ name: t.linkContact, href: "#contact" }],
-  };
-
   return (
-    <footer className="bg-foreground/5 border-t border-border/50">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+    <footer className="bg-card/70 border-t border-border/80">
+      <div className="container mx-auto py-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Brand */}
-          <div className="lg:col-span-2 space-y-4">
-          <div className="flex items-center gap-2">
-          <img src="/logo.svg" alt="Reserbot logo" className="w-14 h-14" />
-              <span className="text-xl font-bold font-brand">Reserbot</span>
+          <div className="lg:col-span-2 space-y-3.5">
+            <div className="flex items-center gap-2.5">
+              <img src="/logo.svg" alt="Reserbot logo" className="w-10 h-10 rounded-full" />
+              <span className="text-xl font-bold tracking-tight">Reserbot</span>
             </div>
-            <p className="text-muted-foreground max-w-sm">
+            <p className="text-sm text-muted-foreground max-w-sm leading-relaxed">
               {t.brandDescription}
             </p>
-            <p className="text-sm text-muted-foreground/80">
-              Producto de{" "}
+            <p className="text-xs text-muted-foreground">
+              {t.productBy}{" "}
               <a
                 href="https://ndxai.eu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline font-medium"
+                className="text-primary hover:underline font-semibold"
               >
                 Neural Dynamics AI (NDXai)
               </a>
             </p>
           </div>
 
-          {/* Links */}
+          {/* Product links */}
           <div>
-            <h4 className="font-semibold mb-4">{t.productLabel}</h4>
-            <ul className="space-y-2">
-              {links.producto.map((link, i) => (
-                <li key={i}>
-                  <a href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.name}
-                  </a>
-                </li>
-              ))}
+            <h4 className="text-sm font-semibold mb-3.5">{t.productLabel}</h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href="#features" className="text-muted-foreground hover:text-primary transition-colors">
+                  {t.linkFeatures}
+                </a>
+              </li>
+              <li>
+                <a href="#how" className="text-muted-foreground hover:text-primary transition-colors">
+                  {t.linkHow}
+                </a>
+              </li>
+              <li>
+                <a href="#pricing" className="text-muted-foreground hover:text-primary transition-colors">
+                  {t.linkPricing}
+                </a>
+              </li>
             </ul>
           </div>
 
+          {/* Company links */}
           <div>
-            <h4 className="font-semibold mb-4">{t.companyLabel}</h4>
-            <ul className="space-y-2">
-              {links.empresa.map((link, i) => (
-                <li key={i}>
-                  <a href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.name}
-                  </a>
-                </li>
-              ))}
+            <h4 className="text-sm font-semibold mb-3.5">{t.companyLabel}</h4>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <a href="#contact" className="text-muted-foreground hover:text-primary transition-colors">
+                  {t.linkContact}
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://reserbot.ndxai.eu/login"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  {t.linkLogin}
+                </a>
+              </li>
             </ul>
           </div>
-          {/*
-          <div>
-            <h4 className="font-semibold mb-4">Legal</h4>
-            <ul className="space-y-2">
-              {links.legal.map((link, i) => (
-                <li key={i}>
-                  <a href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        */}
         </div>
 
-        {/* Bottom */}
-        <div className="pt-8 border-t border-border/50 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground">
+        <div className="pt-6 border-t border-border/70 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-muted-foreground">
+          <p>
             {t.bottomTextPrefix}{" "}
             <a
               href="https://ndxai.eu"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-primary hover:underline"
+              className="text-primary hover:underline font-medium"
             >
-              Neural Dynamics AI (NDXai)
+              Neural Dynamics AI S.L.
             </a>
             {t.bottomTextSuffix}
           </p>
-       
         </div>
       </div>
     </footer>

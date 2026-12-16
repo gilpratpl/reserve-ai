@@ -1,23 +1,49 @@
-import { Bot, LayoutDashboard, MessageSquare, Phone, Calendar, Users, BarChart3, Image } from "lucide-react";
-import { Card } from "@/components/ui/card";
+import { useState } from "react";
+import {
+  BarChart3,
+  CalendarClock,
+  Check,
+  CheckCheck,
+  CreditCard,
+  FileText,
+  MessageSquare,
+  PhoneCall,
+  ShieldCheck,
+  Sparkles,
+  ZoomIn,
+} from "lucide-react";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { getFeatureImages } from "@/config/featureImages";
 
-interface ZoomableImageProps {
+type TabId = "bot" | "schedule" | "payments" | "analytics";
+
+interface ZoomableFrameProps {
   src: string;
   alt: string;
-  className?: string;
+  zoomHint: string;
 }
 
-const ZoomableImage = ({ src, alt, className }: ZoomableImageProps) => (
+const ZoomableFrame = ({ src, alt, zoomHint }: ZoomableFrameProps) => (
   <Dialog>
     <DialogTrigger asChild>
-      <button type="button" className="focus:outline-none">
-        <img src={src} alt={alt} className={`cursor-zoom-in ${className ?? ""}`} />
+      <button
+        type="button"
+        className="group relative w-full overflow-hidden rounded-xl border border-border/80 bg-white shadow-soft focus:outline-none focus:ring-2 focus:ring-primary"
+      >
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="w-full h-auto object-cover transition-transform duration-300 group-hover:scale-[1.015]"
+        />
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-foreground/80 px-3 py-1 text-[11px] font-medium text-background backdrop-blur-sm opacity-90 group-hover:opacity-100">
+          <ZoomIn className="w-3.5 h-3.5" />
+          {zoomHint}
+        </span>
       </button>
     </DialogTrigger>
-    <DialogContent className="max-w-4xl border-none bg-transparent p-0 shadow-none">
+    <DialogContent className="max-w-5xl border-none bg-transparent p-0 shadow-none">
       <img src={src} alt={alt} className="w-full h-auto rounded-2xl shadow-medium" />
     </DialogContent>
   </Dialog>
@@ -25,613 +51,517 @@ const ZoomableImage = ({ src, alt, className }: ZoomableImageProps) => (
 
 const Features = () => {
   const { language } = useLanguage();
+  const [activeTab, setActiveTab] = useState<TabId>("bot");
   const images = getFeatureImages(language);
 
   const copy = {
     es: {
-      sectionTitleLine1: "Todo lo que necesitas para",
-      sectionTitleLine2: "automatizar tus reservas",
-      sectionSubtitle:
-        "Solución completa con IA que combina bot conversacional y panel de gestión profesional",
-      cards: [
-        {
-          title: "Bot Inteligente",
-          description: "IA conversacional que entiende y procesa reservas naturalmente",
+      eyebrow: "Plataforma todo en uno",
+      titleStart: "Todo tu restaurante,",
+      titleAccent: "bajo control",
+      subtitle:
+        "Un solo sistema que conecta WhatsApp, llamadas telefónicas, plano de mesas y depósitos anti no-show.",
+      zoomHint: "Ampliar",
+      tabs: {
+        bot: {
+          label: "WhatsApp y Voz IA",
+          headline: "Atiende cada reserva al instante, 24/7",
+          body: "Tu asistente conversacional entiende lenguaje natural en varios idiomas, consulta disponibilidad real y confirma mesas por WhatsApp o teléfono sin interrumpir el servicio.",
+          points: [
+            "Respuestas naturales en segundos, incluso en hora punta o de madrugada",
+            "Confirmaciones, modificaciones y recordatorios automáticos",
+            "Asistente telefónico de voz integrado en el mismo horario",
+          ],
+          mockCallTitle: "Llamada entrante · Voz IA",
+          mockCallSub: "«Mesa para 6 el sábado a las 21:00» → Confirmada T5",
+          mockWaQ: "Hola! ¿Podéis pasarme la carta y reservar para 4 mañana a las 14:00?",
+          mockWaA: "¡Claro! Aquí tienes nuestra carta digital 📄 y te confirmo mesa para 4 mañana a las 14:00 (T3).",
+          mockReminder: "Recordatorio automático enviado 2h antes",
         },
-        {
-          title: "WhatsApp",
-          description: "Integración nativa con WhatsApp Business y mensajería",
+        schedule: {
+          label: "Horario y Sala",
+          headline: "Todas tus mesas y turnos de un vistazo",
+          body: "Visualiza la ocupación en tiempo real por franjas horarias, diferencia interior y terraza, y controla cada estado del servicio en un clic.",
+          points: [
+            "Vista cronológica clara con zonas de interior y terraza",
+            "Estados en directo: confirmada, cliente sentado, completada o pago pendiente",
+            "Bloqueo rápido de mesas y gestión multi-restaurante",
+          ],
+          imageAlt: "Horario de reservas en tiempo real de Reserbot",
         },
-        {
-          title: "Llamadas Telefónicas",
-          description: "Asistente de voz que gestiona reservas por teléfono",
+        payments: {
+          label: "Depósitos Anti No-Show",
+          headline: "Acaba con las mesas vacías de última hora",
+          body: "Solicita automáticamente un depósito por tarjeta para grupos grandes o fechas clave. Si el cliente no aparece, tu restaurante queda protegido.",
+          points: [
+            "Enlace de pago seguro enviado automáticamente por WhatsApp",
+            "Control de estado: pagado, pendiente o liberado automáticamente",
+            "Reduce los no-shows hasta un 80% sin llamadas incómodas",
+          ],
+          mockHeader: "Transacciones de depósito",
+          mockBadge: "Protección activa",
+          mockRows: [
+            { guest: "Familia Puig · 8 pax", slot: "Sáb 14:00", amount: "80 €", status: "Pagado" },
+            { guest: "Elena V. · 6 pax", slot: "Sáb 21:00", amount: "60 €", status: "Pagado" },
+            { guest: "Grupo Empresa · 10 pax", slot: "Dom 13:30", amount: "100 €", status: "Pendiente" },
+          ],
         },
-        {
-          title: "Dashboard Completo",
-          description: "Panel de control para gestionar todas tus reservas",
+        analytics: {
+          label: "Analítica y Carta",
+          headline: "Datos reales y carta siempre al día",
+          body: "Conoce la duración media de tus turnos, identifica tus clientes más fieles y comparte el menú del día o promociones directamente por WhatsApp.",
+          points: [
+            "Métricas de asistencia, puntualidad y rotación de mesas",
+            "Historial CRM de clientes frecuentes y preferencias",
+            "Envío automático de carta, menú del día y eventos por WhatsApp",
+          ],
+          kpi1Label: "Tasa de asistencia",
+          kpi1Val: "96%",
+          kpi2Label: "Duración media",
+          kpi2Val: "82 min",
+          kpi3Label: "Reservas IA / mes",
+          kpi3Val: "418",
+          mediaTitle: "Contenido compartido por el bot",
+          mediaTags: ["Menú del día", "Carta PDF", "Eventos", "Promociones"],
         },
-        {
-          title: "Gestión de Mesas",
-          description: "Visualiza y organiza la disposición de tu restaurante",
-        },
-        {
-          title: "Multi-restaurante",
-          description: "Gestiona múltiples locales desde una sola cuenta",
-        },
-      ],
-      whatsappBadge: "Bot WhatsApp",
-      whatsappTitle: "Reservas por chat en segundos",
-      whatsappBody:
-        "Tu bot de IA atiende a clientes en WhatsApp y teléfono las 24 horas del día. Entiende el lenguaje natural, confirma disponibilidad y crea reservas automáticamente.",
-      whatsappPoint1: "Respuestas instantáneas 24/7",
-      whatsappPoint2: "Confirmaciones automáticas por WhatsApp",
-      whatsappPoint3: "Recordatorios inteligentes",
-      dashboardBadge: "Dashboard Web",
-      dashboardTitle: "Control total de tu restaurante",
-      dashboardBody:
-        "Panel de gestión intuitivo donde visualizas todas las reservas, gestionas la disposición de mesas y controlas la ocupación en tiempo real.",
-      dashboardPoint1: "Vista de calendario y layout de mesas",
-      dashboardPoint2: "Gestión de disponibilidad en tiempo real",
-      dashboardPoint3: "Estadísticas y reportes detallados",
-      tablesBadge: "Gestión de Mesas",
-      tablesTitle: "Diseña el layout perfecto para tu restaurante",
-      tablesBody:
-        "Crea y personaliza la distribución de mesas de tu restaurante con nuestro editor visual intuitivo. Arrastra y coloca mesas donde quieras, ajusta capacidades y visualiza la ocupación en tiempo real.",
-      tablesItem1Title: "Editor Visual",
-      tablesItem1Body: "Arrastra y configura mesas con facilidad",
-      tablesItem2Title: "Tiempo Real",
-      tablesItem2Body: "Monitorea la ocupación al instante",
-      tablesItem3Title: "Flexible",
-      tablesItem3Body: "Ajusta capacidades según necesidad",
-      tablesItem4Title: "Inteligente",
-      tablesItem4Body: "Sugerencias automáticas de distribución",
-      statsBadge: "Estadísticas",
-      statsTitle: "Analítica avanzada de tu restaurante",
-      statsBody:
-        "Conoce a fondo el comportamiento de tus clientes con métricas detalladas. Toma decisiones basadas en datos reales para optimizar tu servicio.",
-      statsCard1Title: "Duración Media",
-      statsCard1Body: "Tiempo promedio de cada reserva",
-      statsCard2Title: "Retraso Medio",
-      statsCard2Body: "Puntualidad de tus clientes",
-      statsCard3Title: "Top 10 Clientes",
-      statsCard3Body: "Tus clientes más frecuentes",
-      mediaBadge: "Media",
-      mediaTitle: "Comparte tu contenido con los clientes",
-      mediaBody:
-        "Sube y gestiona todo el contenido visual de tu restaurante: menú del día, carta, eventos especiales y promociones. Tus clientes siempre tendrán la información actualizada y podrán recibirla por WhatsApp.",
-      mediaPoint1: "Menú del día actualizable al instante",
-      mediaPoint2: "Carta digital con fotos y precios",
-      mediaPoint3: "Promoción de eventos y ofertas especiales",
-    },
-    en: {
-      sectionTitleLine1: "Everything you need to",
-      sectionTitleLine2: "automate your reservations",
-      sectionSubtitle:
-        "Complete AI solution that combines a conversational bot with a professional management dashboard",
-      cards: [
-        {
-          title: "Smart Bot",
-          description: "Conversational AI that understands and processes reservations naturally",
-        },
-        {
-          title: "WhatsApp",
-          description: "Native integration with WhatsApp Business and messaging",
-        },
-        {
-          title: "Phone Calls",
-          description: "Voice assistant that manages reservations by phone",
-        },
-        {
-          title: "Full Dashboard",
-          description: "Control panel to manage all your reservations",
-        },
-        {
-          title: "Table Management",
-          description: "Visualize and organize your restaurant layout",
-        },
-        {
-          title: "Multi-restaurant",
-          description: "Manage multiple locations from a single account",
-        },
-      ],
-      whatsappBadge: "WhatsApp Bot",
-      whatsappTitle: "Chat reservations in seconds",
-      whatsappBody:
-        "Your AI bot serves customers on WhatsApp and by phone 24/7. It understands natural language, checks availability and creates reservations automatically.",
-      whatsappPoint1: "Instant responses 24/7",
-      whatsappPoint2: "Automatic confirmations via WhatsApp",
-      whatsappPoint3: "Smart reminders",
-      dashboardBadge: "Web Dashboard",
-      dashboardTitle: "Full control of your restaurant",
-      dashboardBody:
-        "Intuitive management panel where you can see all reservations, manage table layout and monitor occupancy in real time.",
-      dashboardPoint1: "Calendar view and table layout",
-      dashboardPoint2: "Real‑time availability management",
-      dashboardPoint3: "Detailed statistics and reports",
-      tablesBadge: "Table Management",
-      tablesTitle: "Design the perfect layout for your restaurant",
-      tablesBody:
-        "Create and customize your restaurant table layout with our visual editor. Drag and drop tables, adjust capacities and see occupancy in real time.",
-      tablesItem1Title: "Visual Editor",
-      tablesItem1Body: "Drag and configure tables easily",
-      tablesItem2Title: "Real Time",
-      tablesItem2Body: "Monitor occupancy instantly",
-      tablesItem3Title: "Flexible",
-      tablesItem3Body: "Adjust capacities as needed",
-      tablesItem4Title: "Smart",
-      tablesItem4Body: "Automatic layout suggestions",
-      statsBadge: "Analytics",
-      statsTitle: "Advanced analytics for your restaurant",
-      statsBody:
-        "Understand your customers’ behaviour with detailed metrics. Make data‑driven decisions to optimize your service.",
-      statsCard1Title: "Average Duration",
-      statsCard1Body: "Average time per reservation",
-      statsCard2Title: "Average Delay",
-      statsCard2Body: "Customer punctuality",
-      statsCard3Title: "Top 10 Customers",
-      statsCard3Body: "Your most frequent guests",
-      mediaBadge: "Media",
-      mediaTitle: "Share your content with customers",
-      mediaBody:
-        "Upload and manage all your visual content: daily menu, full menu, special events and promotions. Your customers always have the latest info and can receive it on WhatsApp.",
-      mediaPoint1: "Daily menu updated in seconds",
-      mediaPoint2: "Digital menu with photos and prices",
-      mediaPoint3: "Promotion of events and special offers",
+      },
     },
     ca: {
-      sectionTitleLine1: "Tot el que necessites per",
-      sectionTitleLine2: "automatitzar les teves reserves",
-      sectionSubtitle:
-        "Solució completa amb IA que combina un bot conversacional i un panell de gestió professional",
-      cards: [
-        {
-          title: "Bot Intel·ligent",
-          description: "IA conversacional que entén i processa reserves de manera natural",
+      eyebrow: "Plataforma tot en u",
+      titleStart: "Tot el teu restaurant,",
+      titleAccent: "sota control",
+      subtitle:
+        "Un sol sistema que connecta WhatsApp, trucades telefòniques, plànol de taules i dipòsits anti no-show.",
+      zoomHint: "Ampliar",
+      tabs: {
+        bot: {
+          label: "WhatsApp i Veu IA",
+          headline: "Atén cada reserva a l'instant, 24/7",
+          body: "El teu assistent conversacional entén llenguatge natural en diversos idiomes, consulta disponibilitat real i confirma taules per WhatsApp o telèfon sense interrompre el servei.",
+          points: [
+            "Respostes naturals en segons, fins i tot en hora punta o de matinada",
+            "Confirmacions, modificacions i recordatoris automàtics",
+            "Assistent telefònic de veu integrat al mateix horari",
+          ],
+          mockCallTitle: "Trucada entrant · Veu IA",
+          mockCallSub: "«Taula per a 6 dissabte a les 21:00» → Confirmada T5",
+          mockWaQ: "Hola! Em podeu passar la carta i reservar per a 4 demà a les 14:00?",
+          mockWaA: "I tant! Aquí tens la carta digital 📄 i et confirmo taula per a 4 demà a les 14:00 (T3).",
+          mockReminder: "Recordatori automàtic enviat 2h abans",
         },
-        {
-          title: "WhatsApp",
-          description: "Integració nativa amb WhatsApp Business i missatgeria",
+        schedule: {
+          label: "Horari i Sala",
+          headline: "Totes les taules i torns d'una ullada",
+          body: "Visualitza l'ocupació en temps real per franges horàries, diferencia interior i terrassa, i controla cada estat del servei en un clic.",
+          points: [
+            "Vista cronològica clara amb zones d'interior i terrassa",
+            "Estats en directe: confirmada, client assegut, completada o pagament pendent",
+            "Bloqueig ràpid de taules i gestió multi-restaurant",
+          ],
+          imageAlt: "Horari de reserves en temps real de Reserbot",
         },
-        {
-          title: "Trucades telefòniques",
-          description: "Assistent de veu que gestiona reserves per telèfon",
+        payments: {
+          label: "Dipòsits Anti No-Show",
+          headline: "Acaba amb les taules buides d'última hora",
+          body: "Sol·licita automàticament un dipòsit amb targeta per a grups grans o dates clau. Si el client no apareix, el teu restaurant queda protegit.",
+          points: [
+            "Enllaç de pagament segur enviat automàticament per WhatsApp",
+            "Control d'estat: pagat, pendent o alliberat automàticament",
+            "Redueix els no-shows fins a un 80% sense trucades incòmodes",
+          ],
+          mockHeader: "Transaccions de dipòsit",
+          mockBadge: "Protecció activa",
+          mockRows: [
+            { guest: "Família Puig · 8 pax", slot: "Dis 14:00", amount: "80 €", status: "Pagat" },
+            { guest: "Elena V. · 6 pax", slot: "Dis 21:00", amount: "60 €", status: "Pagat" },
+            { guest: "Grup Empresa · 10 pax", slot: "Diu 13:30", amount: "100 €", status: "Pendent" },
+          ],
         },
-        {
-          title: "Dashboard complet",
-          description: "Panell de control per gestionar totes les reserves",
+        analytics: {
+          label: "Analítica i Carta",
+          headline: "Dades reals i carta sempre al dia",
+          body: "Coneix la durada mitjana dels torns, identifica els clients més fidels i comparteix el menú del dia o promocions directament per WhatsApp.",
+          points: [
+            "Mètriques d'assistència, puntualitat i rotació de taules",
+            "Historial CRM de clients freqüents i preferències",
+            "Enviament automàtic de carta, menú del dia i esdeveniments per WhatsApp",
+          ],
+          kpi1Label: "Taxa d'assistència",
+          kpi1Val: "96%",
+          kpi2Label: "Durada mitjana",
+          kpi2Val: "82 min",
+          kpi3Label: "Reserves IA / mes",
+          kpi3Val: "418",
+          mediaTitle: "Contingut compartit pel bot",
+          mediaTags: ["Menú del dia", "Carta PDF", "Esdeveniments", "Promocions"],
         },
-        {
-          title: "Gestió de taules",
-          description: "Visualitza i organitza la distribució del teu restaurant",
+      },
+    },
+    en: {
+      eyebrow: "All-in-one platform",
+      titleStart: "Your entire dining room,",
+      titleAccent: "under control",
+      subtitle:
+        "One system connecting WhatsApp, phone calls, visual floor plans, and anti no-show deposits.",
+      zoomHint: "Expand",
+      tabs: {
+        bot: {
+          label: "WhatsApp & Voice AI",
+          headline: "Answer every booking instantly, 24/7",
+          body: "Your conversational AI understands natural language across multiple languages, checks live availability, and confirms tables via WhatsApp or phone without interrupting service.",
+          points: [
+            "Natural replies in seconds, even during peak service or after hours",
+            "Automated confirmations, reschedules, and smart reminders",
+            "Voice phone assistant synced with the exact same schedule",
+          ],
+          mockCallTitle: "Incoming call · Voice AI",
+          mockCallSub: "“Table for 6 on Saturday at 9 PM” → Confirmed T5",
+          mockWaQ: "Hi! Could you send the menu and book for 4 tomorrow at 2:00 PM?",
+          mockWaA: "Of course! Here's our digital menu 📄 and your table for 4 is confirmed tomorrow at 14:00 (T3).",
+          mockReminder: "Smart reminder sent automatically 2h before",
         },
-        {
-          title: "Multi-restaurant",
-          description: "Gestiona diversos locals des d’un sol compte",
+        schedule: {
+          label: "Live Schedule",
+          headline: "Every table and shift at a glance",
+          body: "Track real-time occupancy across time slots, separate indoor and terrace seating, and update service statuses with one tap.",
+          points: [
+            "Clean timeline view with indoor and terrace zones",
+            "Live statuses: confirmed, seated, completed, or pending payment",
+            "One-click table blocking and multi-restaurant support",
+          ],
+          imageAlt: "Reserbot real-time reservation schedule",
         },
-      ],
-      whatsappBadge: "Bot WhatsApp",
-      whatsappTitle: "Reserves per xat en segons",
-      whatsappBody:
-        "El teu bot d’IA atén clients per WhatsApp i telèfon 24/7. Entén el llenguatge natural, comprova disponibilitat i crea reserves automàticament.",
-      whatsappPoint1: "Respostes instantànies 24/7",
-      whatsappPoint2: "Confirmacions automàtiques per WhatsApp",
-      whatsappPoint3: "Recordatoris intel·ligents",
-      dashboardBadge: "Dashboard web",
-      dashboardTitle: "Control total del teu restaurant",
-      dashboardBody:
-        "Panell intuïtiu on visualitzes totes les reserves, gestiones la disposició de taules i controles l’ocupació en temps real.",
-      dashboardPoint1: "Vista de calendari i layout de taules",
-      dashboardPoint2: "Gestió de disponibilitat en temps real",
-      dashboardPoint3: "Estadístiques i informes detallats",
-      tablesBadge: "Gestió de taules",
-      tablesTitle: "Dissenya el layout perfecte per al teu restaurant",
-      tablesBody:
-        "Crea i personalitza la distribució de taules amb l’editor visual. Arrossega i deixa anar, ajusta capacitats i visualitza l’ocupació en temps real.",
-      tablesItem1Title: "Editor visual",
-      tablesItem1Body: "Arrossega i configura taules amb facilitat",
-      tablesItem2Title: "Temps real",
-      tablesItem2Body: "Monitoritza l’ocupació a l’instant",
-      tablesItem3Title: "Flexible",
-      tablesItem3Body: "Ajusta capacitats segons la necessitat",
-      tablesItem4Title: "Intel·ligent",
-      tablesItem4Body: "Suggeriments automàtics de distribució",
-      statsBadge: "Estadístiques",
-      statsTitle: "Analítica avançada del teu restaurant",
-      statsBody:
-        "Coneix a fons el comportament dels clients amb mètriques detallades. Pren decisions basades en dades reals.",
-      statsCard1Title: "Durada mitjana",
-      statsCard1Body: "Temps mitjà de cada reserva",
-      statsCard2Title: "Retard mitjà",
-      statsCard2Body: "Puntualitat dels clients",
-      statsCard3Title: "Top 10 clients",
-      statsCard3Body: "Els teus clients més freqüents",
-      mediaBadge: "Media",
-      mediaTitle: "Comparteix el teu contingut amb els clients",
-      mediaBody:
-        "Puja i gestiona tot el contingut visual del teu restaurant: menú del dia, carta, esdeveniments especials i promocions. Els clients sempre tindran la informació actualitzada i la podran rebre per WhatsApp.",
-      mediaPoint1: "Menú del dia actualitzable a l’instant",
-      mediaPoint2: "Carta digital amb fotos i preus",
-      mediaPoint3: "Promoció d’esdeveniments i ofertes especials",
+        payments: {
+          label: "Anti No-Show Deposits",
+          headline: "Put an end to empty last-minute tables",
+          body: "Automatically request a card deposit for large groups or peak dates. Protect your revenue without awkward phone calls.",
+          points: [
+            "Secure payment link sent automatically inside WhatsApp",
+            "Live status tracking: paid, pending, or auto-released",
+            "Cut no-shows by up to 80% effortlessly",
+          ],
+          mockHeader: "Deposit transactions",
+          mockBadge: "Protection active",
+          mockRows: [
+            { guest: "Puig Family · 8 pax", slot: "Sat 14:00", amount: "€80", status: "Paid" },
+            { guest: "Elena V. · 6 pax", slot: "Sat 21:00", amount: "€60", status: "Paid" },
+            { guest: "Corporate Team · 10 pax", slot: "Sun 13:30", amount: "€100", status: "Pending" },
+          ],
+        },
+        analytics: {
+          label: "Analytics & Menu",
+          headline: "Real insights and always-fresh menus",
+          body: "Track average dining duration, spot your most loyal guests, and let the bot share your daily menu or promotions on WhatsApp.",
+          points: [
+            "Attendance rate, punctuality, and table turnover metrics",
+            "Guest CRM history with repeat visits and notes",
+            "Automatic sharing of daily menus, PDFs, and special events",
+          ],
+          kpi1Label: "Attendance rate",
+          kpi1Val: "96%",
+          kpi2Label: "Avg. duration",
+          kpi2Val: "82 min",
+          kpi3Label: "AI bookings / mo",
+          kpi3Val: "418",
+          mediaTitle: "Content shared by your bot",
+          mediaTags: ["Daily menu", "PDF Menu", "Events", "Promotions"],
+        },
+      },
     },
     it: {
-      sectionTitleLine1: "Tutto ciò che ti serve per",
-      sectionTitleLine2: "automatizzare le prenotazioni",
-      sectionSubtitle:
-        "Soluzione completa con IA che combina un bot conversazionale e un pannello di gestione professionale",
-      cards: [
-        {
-          title: "Bot intelligente",
-          description: "IA conversazionale che comprende e gestisce le prenotazioni in modo naturale",
+      eyebrow: "Piattaforma tutto in uno",
+      titleStart: "Tutto il tuo ristorante,",
+      titleAccent: "sotto controllo",
+      subtitle:
+        "Un unico sistema che collega WhatsApp, chiamate telefoniche, mappa tavoli e depositi anti no-show.",
+      zoomHint: "Ingrandisci",
+      tabs: {
+        bot: {
+          label: "WhatsApp e Voce IA",
+          headline: "Rispondi a ogni prenotazione all'istante, 24/7",
+          body: "Il tuo assistente conversazionale capisce il linguaggio naturale in più lingue, verifica la disponibilità reale e conferma i tavoli su WhatsApp o telefono.",
+          points: [
+            "Risposte naturali in pochi secondi, anche nelle ore di punta",
+            "Conferme, modifiche e promemoria automatici",
+            "Assistente vocale telefonico sincronizzato sullo stesso orario",
+          ],
+          mockCallTitle: "Chiamata in arrivo · Voce IA",
+          mockCallSub: "«Tavolo per 6 sabato alle 21:00» → Confermato T5",
+          mockWaQ: "Ciao! Potete inviarmi il menù e prenotare per 4 domani alle 14:00?",
+          mockWaA: "Certo! Ecco il menù digitale 📄 e confermo il tavolo per 4 domani alle 14:00 (T3).",
+          mockReminder: "Promemoria automatico inviato 2h prima",
         },
-        {
-          title: "WhatsApp",
-          description: "Integrazione nativa con WhatsApp Business e messaggistica",
+        schedule: {
+          label: "Orario e Sala",
+          headline: "Tutti i tavoli e turni a colpo d'occhio",
+          body: "Visualizza l'occupazione in tempo reale per fascia oraria, separa sala e terrazza e gestisci ogni stato del servizio con un clic.",
+          points: [
+            "Vista cronologica chiara con zone interne e terrazza",
+            "Stati live: confermata, cliente seduto, completata o deposito pendente",
+            "Blocco rapido dei tavoli e gestione multi-ristorante",
+          ],
+          imageAlt: "Orario prenotazioni in tempo reale Reserbot",
         },
-        {
-          title: "Chiamate telefoniche",
-          description: "Assistente vocale che gestisce le prenotazioni per telefono",
+        payments: {
+          label: "Depositi Anti No-Show",
+          headline: "Basta tavoli vuoti all'ultimo minuto",
+          body: "Richiedi automaticamente un deposito con carta per gruppi grandi o date speciali. Proteggi il fatturato senza chiamate scomode.",
+          points: [
+            "Link di pagamento sicuro inviato automaticamente su WhatsApp",
+            "Stato in tempo reale: pagato, in attesa o rilasciato",
+            "Riduci i no-show fino all'80% senza sforzo",
+          ],
+          mockHeader: "Transazioni di deposito",
+          mockBadge: "Protezione attiva",
+          mockRows: [
+            { guest: "Famiglia Puig · 8 pax", slot: "Sab 14:00", amount: "80 €", status: "Pagato" },
+            { guest: "Elena V. · 6 pax", slot: "Sab 21:00", amount: "60 €", status: "Pagato" },
+            { guest: "Gruppo Azienda · 10 pax", slot: "Dom 13:30", amount: "100 €", status: "In attesa" },
+          ],
         },
-        {
-          title: "Dashboard completo",
-          description: "Pannello di controllo per gestire tutte le prenotazioni",
+        analytics: {
+          label: "Analitica e Menù",
+          headline: "Dati reali e menù sempre aggiornato",
+          body: "Scopri la durata media dei turni, i clienti più fedeli e condividi il menù del giorno o le promozioni direttamente su WhatsApp.",
+          points: [
+            "Metriche di presenza, puntualità e rotazione tavoli",
+            "CRM clienti frequenti con storico visite",
+            "Invio automatico di menù del giorno, carta PDF ed eventi",
+          ],
+          kpi1Label: "Tasso di presenza",
+          kpi1Val: "96%",
+          kpi2Label: "Durata media",
+          kpi2Val: "82 min",
+          kpi3Label: "Prenotazioni IA / mese",
+          kpi3Val: "418",
+          mediaTitle: "Contenuti condivisi dal bot",
+          mediaTags: ["Menù del giorno", "Carta PDF", "Eventi", "Promozioni"],
         },
-        {
-          title: "Gestione tavoli",
-          description: "Visualizza e organizza la disposizione del ristorante",
-        },
-        {
-          title: "Multi-ristorante",
-          description: "Gestisci più locali da un unico account",
-        },
-      ],
-      whatsappBadge: "Bot WhatsApp",
-      whatsappTitle: "Prenotazioni in chat in pochi secondi",
-      whatsappBody:
-        "Il tuo bot IA serve i clienti su WhatsApp e telefono 24/7. Comprende il linguaggio naturale, controlla la disponibilità e crea prenotazioni automaticamente.",
-      whatsappPoint1: "Risposte istantanee 24/7",
-      whatsappPoint2: "Conferme automatiche via WhatsApp",
-      whatsappPoint3: "Promemorie intelligenti",
-      dashboardBadge: "Dashboard web",
-      dashboardTitle: "Controllo totale del tuo ristorante",
-      dashboardBody:
-        "Pannello intuitivo in cui visualizzi tutte le prenotazioni, gestisci la disposizione dei tavoli e controlli l’occupazione in tempo reale.",
-      dashboardPoint1: "Vista calendario e layout tavoli",
-      dashboardPoint2: "Gestione disponibilità in tempo reale",
-      dashboardPoint3: "Statistiche e report dettagliati",
-      tablesBadge: "Gestione tavoli",
-      tablesTitle: "Progetta il layout perfetto per il tuo ristorante",
-      tablesBody:
-        "Crea e personalizza la disposizione dei tavoli con l’editor visivo. Trascina i tavoli, regola le capienze e visualizza l’occupazione in tempo reale.",
-      tablesItem1Title: "Editor visivo",
-      tablesItem1Body: "Configura i tavoli con facilità",
-      tablesItem2Title: "Tempo reale",
-      tablesItem2Body: "Monitora l’occupazione all’istante",
-      tablesItem3Title: "Flessibile",
-      tablesItem3Body: "Adatta le capienze alle esigenze",
-      tablesItem4Title: "Intelligente",
-      tablesItem4Body: "Suggerimenti automatici di disposizione",
-      statsBadge: "Statistiche",
-      statsTitle: "Analitica avanzata del tuo ristorante",
-      statsBody:
-        "Conosci a fondo il comportamento dei clienti con metriche dettagliate. Prendi decisioni basate su dati reali.",
-      statsCard1Title: "Durata media",
-      statsCard1Body: "Tempo medio di ogni prenotazione",
-      statsCard2Title: "Ritardo medio",
-      statsCard2Body: "Puntualità dei clienti",
-      statsCard3Title: "Top 10 clienti",
-      statsCard3Body: "I tuoi clienti più frequenti",
-      mediaBadge: "Media",
-      mediaTitle: "Condividi i tuoi contenuti con i clienti",
-      mediaBody:
-        "Carica e gestisci tutti i contenuti visivi del ristorante: menù del giorno, carta, eventi speciali e promozioni. I clienti avranno sempre informazioni aggiornate e potranno riceverle su WhatsApp.",
-      mediaPoint1: "Menù del giorno aggiornabile all’istante",
-      mediaPoint2: "Menù digitale con foto e prezzi",
-      mediaPoint3: "Promozione di eventi e offerte speciali",
+      },
     },
   } as const;
 
   const t = copy[language];
+  const current = t.tabs[activeTab];
 
-  const features = [
-    {
-      icon: Bot,
-      title: t.cards[0].title,
-      description: t.cards[0].description,
-    },
-    {
-      icon: MessageSquare,
-      title: t.cards[1].title,
-      description: t.cards[1].description,
-    },
-    {
-      icon: Phone,
-      title: t.cards[2].title,
-      description: t.cards[2].description,
-    },
-    {
-      icon: LayoutDashboard,
-      title: t.cards[3].title,
-      description: t.cards[3].description,
-    },
-    {
-      icon: Calendar,
-      title: t.cards[4].title,
-      description: t.cards[4].description,
-    },
-    {
-      icon: Users,
-      title: t.cards[5].title,
-      description: t.cards[5].description,
-    },
+  const tabItems: { id: TabId; icon: typeof MessageSquare; label: string }[] = [
+    { id: "bot", icon: MessageSquare, label: t.tabs.bot.label },
+    { id: "schedule", icon: CalendarClock, label: t.tabs.schedule.label },
+    { id: "payments", icon: CreditCard, label: t.tabs.payments.label },
+    { id: "analytics", icon: BarChart3, label: t.tabs.analytics.label },
   ];
 
   return (
-    <section className="py-16 sm:py-24 px-4 bg-background">
+    <section className="py-20 md:py-28 border-t border-border/60" id="features">
       <div className="container mx-auto">
-        {/* Section header */}
-        <div className="max-w-3xl mx-auto text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-normal pb-2 mb-6">
-            {t.sectionTitleLine1}
-            <span className="block mt-2 text-primary pb-1">
-              {t.sectionTitleLine2}
-            </span>
+        {/* Header */}
+        <div className="max-w-2xl mb-12">
+          <div className="inline-flex items-center gap-2 text-xs font-mono-ui uppercase tracking-widest text-primary font-semibold mb-3">
+            <Sparkles className="w-3.5 h-3.5" />
+            {t.eyebrow}
+          </div>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground leading-[1.1]">
+            {t.titleStart}{" "}
+            <span className="text-primary">{t.titleAccent}</span>
           </h2>
-          <p className="text-xl text-muted-foreground">
-            {t.sectionSubtitle}
+          <p className="text-base sm:text-lg text-muted-foreground mt-4 leading-relaxed">
+            {t.subtitle}
           </p>
         </div>
 
-        {/* Feature grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
-          {features.map((feature, index) => (
-            <Card
-              key={index}
-              className="p-6 hover:shadow-medium transition-all duration-300 hover:-translate-y-1 border-border/50"
-            >
-              <feature.icon className="w-12 h-12 text-primary mb-4" />
-              <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-              <p className="text-muted-foreground">{feature.description}</p>
-            </Card>
-          ))}
+        {/* Interactive Tab Bar */}
+        <div
+          className="flex items-center gap-2 overflow-x-auto pb-3 mb-8 no-scrollbar"
+          role="tablist"
+        >
+          {tabItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(item.id)}
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all border ${
+                  isActive
+                    ? "bg-foreground text-background border-foreground shadow-soft"
+                    : "bg-card text-muted-foreground border-border/80 hover:text-foreground hover:border-foreground/30"
+                }`}
+              >
+                <Icon className={`w-4 h-4 ${isActive ? "text-primary-light" : "text-primary"}`} />
+                {item.label}
+              </button>
+            );
+          })}
         </div>
 
-        {/* WhatsApp Bot */}
-        <div className="grid lg:grid-cols-2 gap-10 items-center mt-12 pt-12 sm:mt-16 sm:pt-16 lg:mt-20 lg:pt-20 border-t border-border/50">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-              <MessageSquare className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">{t.whatsappBadge}</span>
+        {/* Tab Showcase Panel */}
+        <div className="rounded-3xl bg-card border border-border/90 shadow-soft p-6 sm:p-8 lg:p-10">
+          <div className="grid lg:grid-cols-[0.9fr_1.2fr] gap-8 lg:gap-12 items-center">
+            {/* Left: Description */}
+            <div className="space-y-6">
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground leading-tight">
+                {current.headline}
+              </h3>
+              <p className="text-base text-muted-foreground leading-relaxed">{current.body}</p>
+              <ul className="space-y-3.5 pt-1">
+                {current.points.map((point, idx) => (
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="w-5 h-5 rounded-full bg-primary/12 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                      <Check className="w-3.5 h-3.5" />
+                    </span>
+                    <span className="text-sm sm:text-base text-foreground/90">{point}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
-            <h3 className="text-3xl md:text-4xl font-bold pt-2">
-              {t.whatsappTitle}
-            </h3>
-            <p className="text-lg text-muted-foreground">
-              {t.whatsappBody}
-            </p>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                </div>
-                <span className="text-foreground">{t.whatsappPoint1}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                </div>
-                <span className="text-foreground">{t.whatsappPoint2}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                </div>
-                <span className="text-foreground">{t.whatsappPoint3}</span>
-              </li>
-            </ul>
-            <ZoomableImage
-              src={images.chatReal}
-              alt="Sistema de gestión de reservas - Dashboard de horarios"
-              className="rounded-2xl shadow-soft lg:hidden"
-            />
-          </div>
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-primary opacity-5 rounded-3xl blur-3xl transform rotate-3"></div>
-            <ZoomableImage
-              src={images.chatReal}
-              alt="Sistema de gestión de reservas - Dashboard de horarios"
-              className="relative rounded-2xl shadow-medium hover:shadow-lg transition-all duration-300 hover:scale-[1.02] hidden lg:block"
-            />
-          </div>
-        </div>
 
-        {/* Dashboard */}
-        <div className="grid lg:grid-cols-2 gap-10 items-center mt-12 pt-12 sm:mt-16 sm:pt-16 lg:mt-20 lg:pt-20 border-t border-border/50">
-          {/* En móvil va primero el texto, en desktop se invierte con lg:order-* */}
-          <div className="space-y-6 lg:order-last">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
-              <LayoutDashboard className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">{t.dashboardBadge}</span>
-            </div>
-            <h3 className="text-3xl md:text-4xl font-bold">
-              {t.dashboardTitle}
-            </h3>
-            <p className="text-lg text-muted-foreground">
-              {t.dashboardBody}
-            </p>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-accent" />
-                </div>
-                <span className="text-foreground">{t.dashboardPoint1}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-accent" />
-                </div>
-                <span className="text-foreground">{t.dashboardPoint2}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-accent" />
-                </div>
-                <span className="text-foreground">{t.dashboardPoint3}</span>
-              </li>
-            </ul>
-          </div>
-          <div className="relative lg:order-first">
-            <div className="absolute inset-0 bg-gradient-primary opacity-5 rounded-3xl blur-3xl transform -rotate-3"></div>
-            <ZoomableImage
-              src={images.whatsappReserva}
-              alt="Conversación de WhatsApp - Reserva de restaurante"
-              className="relative rounded-2xl shadow-medium hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
-            />
-          </div>
-        </div>
+            {/* Right: Visual */}
+            <div className="w-full">
+              {activeTab === "bot" && (
+                <div className="space-y-3.5">
+                  {/* WhatsApp visual */}
+                  <div className="rounded-2xl bg-[#ECE5DD] p-4 sm:p-5 border border-border/80 shadow-sm space-y-3">
+                    <div className="flex justify-end">
+                      <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#DCF8C6] px-4 py-2.5 text-sm text-[#111B21] shadow-sm">
+                        <p>{t.tabs.bot.mockWaQ}</p>
+                        <div className="flex justify-end items-center gap-1 mt-1 text-[10px] text-[#54656F]">
+                          <span>19:42</span>
+                          <CheckCheck className="w-3 h-3 text-[#34B7F1]" />
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex justify-start">
+                      <div className="max-w-[88%] rounded-2xl rounded-tl-sm bg-white px-4 py-2.5 text-sm text-[#111B21] shadow-sm">
+                        <p>{t.tabs.bot.mockWaA}</p>
+                        <div className="flex justify-between items-center mt-1.5 text-[10px] text-[#54656F]">
+                          <span className="font-mono-ui text-primary font-semibold">Reserbot IA</span>
+                          <span>19:42</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="text-center pt-1">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[11px] font-medium text-[#075E54]">
+                        <Check className="w-3 h-3" />
+                        {t.tabs.bot.mockReminder}
+                      </span>
+                    </div>
+                  </div>
 
-        {/* Table Layout Management */}
-        <div className="grid lg:grid-cols-2 gap-10 items-center mt-12 pt-12 sm:mt-16 sm:pt-16 lg:mt-20 lg:pt-20 border-t border-border/50">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-              <Calendar className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">{t.tablesBadge}</span>
-            </div>
-            <h3 className="text-3xl md:text-4xl font-bold">
-              {t.tablesTitle}
-            </h3>
-            <p className="text-lg text-muted-foreground">
-              {t.tablesBody}
-            </p>
-            <div className="grid sm:grid-cols-2 gap-4 mt-8">
-              <div className="p-4 rounded-lg bg-foreground/5 border border-border/50">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                  <Calendar className="w-4 h-4 text-primary" />
+                  {/* Voice AI card */}
+                  <div className="rounded-2xl bg-background border border-border/80 p-4 flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl bg-primary/12 text-primary flex items-center justify-center shrink-0">
+                      <PhoneCall className="w-5 h-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-mono-ui uppercase tracking-wider text-primary font-semibold">
+                        {t.tabs.bot.mockCallTitle}
+                      </div>
+                      <div className="text-sm font-medium text-foreground mt-0.5">
+                        {t.tabs.bot.mockCallSub}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <h4 className="font-semibold mb-1">{t.tablesItem1Title}</h4>
-                <p className="text-sm text-muted-foreground">{t.tablesItem1Body}</p>
-              </div>
-              <div className="p-4 rounded-lg bg-foreground/5 border border-border/50">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                  <Users className="w-4 h-4 text-primary" />
-                </div>
-                <h4 className="font-semibold mb-1">{t.tablesItem2Title}</h4>
-                <p className="text-sm text-muted-foreground">{t.tablesItem2Body}</p>
-              </div>
-              <div className="p-4 rounded-lg bg-foreground/5 border border-border/50">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                  <LayoutDashboard className="w-4 h-4 text-primary" />
-                </div>
-                <h4 className="font-semibold mb-1">{t.tablesItem3Title}</h4>
-                <p className="text-sm text-muted-foreground">{t.tablesItem3Body}</p>
-              </div>
-              <div className="p-4 rounded-lg bg-foreground/5 border border-border/50">
-                <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                  <Bot className="w-4 h-4 text-primary" />
-                </div>
-                <h4 className="font-semibold mb-1">{t.tablesItem4Title}</h4>
-                <p className="text-sm text-muted-foreground">{t.tablesItem4Body}</p>
-              </div>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-primary opacity-5 rounded-3xl blur-3xl transform rotate-6"></div>
-            <ZoomableImage
-              src={images.tableLayout}
-              alt="Disposición de mesas del restaurante"
-              className="relative rounded-2xl shadow-medium hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
-            />
-          </div>
-        </div>
+              )}
 
-        {/* Statistics Section */}
-        <div className="grid lg:grid-cols-2 gap-10 items-center mt-12 pt-12 sm:mt-16 sm:pt-16 lg:mt-20 lg:pt-20 border-t border-border/50">
-          {/* En móvil va primero el texto, en desktop se invierte con lg:order-* */}
-          <div className="space-y-6 lg:order-last">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20">
-              <BarChart3 className="w-4 h-4 text-accent" />
-              <span className="text-sm font-medium text-accent">{t.statsBadge}</span>
-            </div>
-            <h3 className="text-3xl md:text-4xl font-bold">
-              {t.statsTitle}
-            </h3>
-            <p className="text-lg text-muted-foreground">
-              {t.statsBody}
-            </p>
-            <div className="grid sm:grid-cols-3 gap-4 mt-8">
-              <div className="p-4 rounded-lg bg-foreground/5 border border-border/50 text-center">
-                <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center mb-3 mx-auto">
-                  <Calendar className="w-4 h-4 text-accent" />
-                </div>
-                <h4 className="font-semibold mb-1">{t.statsCard1Title}</h4>
-                <p className="text-sm text-muted-foreground">{t.statsCard1Body}</p>
-              </div>
-              <div className="p-4 rounded-lg bg-foreground/5 border border-border/50 text-center">
-                <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center mb-3 mx-auto">
-                  <BarChart3 className="w-4 h-4 text-accent" />
-                </div>
-                <h4 className="font-semibold mb-1">{t.statsCard2Title}</h4>
-                <p className="text-sm text-muted-foreground">{t.statsCard2Body}</p>
-              </div>
-              <div className="p-4 rounded-lg bg-foreground/5 border border-border/50 text-center">
-                <div className="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center mb-3 mx-auto">
-                  <Users className="w-4 h-4 text-accent" />
-                </div>
-                <h4 className="font-semibold mb-1">{t.statsCard3Title}</h4>
-                <p className="text-sm text-muted-foreground">{t.statsCard3Body}</p>
-              </div>
-            </div>
-          </div>
-          <div className="relative lg:order-first">
-            <div className="absolute inset-0 bg-gradient-primary opacity-5 rounded-3xl blur-3xl transform -rotate-3"></div>
-            <ZoomableImage
-              src={images.stats}
-              alt="Dashboard de estadísticas de reservas"
-              className="relative rounded-2xl shadow-medium hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
-            />
-          </div>
-        </div>
+              {activeTab === "schedule" && (
+                <ZoomableFrame
+                  src={images.schedule}
+                  alt={t.tabs.schedule.imageAlt}
+                  zoomHint={t.zoomHint}
+                />
+              )}
 
-        {/* Media Section */}
-        <div className="grid lg:grid-cols-2 gap-10 items-center mt-12 pt-12 sm:mt-16 sm:pt-16 lg:mt-20 lg:pt-20 border-t border-border/50">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20">
-              <Image className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">{t.mediaBadge}</span>
+              {activeTab === "payments" && (
+                <div className="rounded-2xl bg-background border border-border/90 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <ShieldCheck className="w-5 h-5 text-primary" />
+                      <span className="font-bold text-sm sm:text-base text-foreground">
+                        {t.tabs.payments.mockHeader}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-700 text-xs font-semibold">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                      {t.tabs.payments.mockBadge}
+                    </span>
+                  </div>
+
+                  <div className="divide-y divide-border/70 rounded-xl bg-card border border-border/80 overflow-hidden">
+                    {t.tabs.payments.mockRows.map((row, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center justify-between gap-3 px-4 py-3.5 text-sm"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-semibold text-foreground truncate">{row.guest}</div>
+                          <div className="font-mono-ui text-xs text-muted-foreground">{row.slot}</div>
+                        </div>
+                        <div className="flex items-center gap-3 shrink-0">
+                          <span className="font-mono-ui font-semibold text-foreground">
+                            {row.amount}
+                          </span>
+                          <span
+                            className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                              idx < 2
+                                ? "bg-emerald-500/12 text-emerald-700"
+                                : "bg-amber-500/15 text-amber-800"
+                            }`}
+                          >
+                            {row.status}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {activeTab === "analytics" && (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-3 gap-3">
+                    <div className="rounded-2xl bg-background border border-border/80 p-4">
+                      <div className="text-xs text-muted-foreground">{t.tabs.analytics.kpi1Label}</div>
+                      <div className="font-mono-ui text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">
+                        {t.tabs.analytics.kpi1Val}
+                      </div>
+                    </div>
+                    <div className="rounded-2xl bg-background border border-border/80 p-4">
+                      <div className="text-xs text-muted-foreground">{t.tabs.analytics.kpi2Label}</div>
+                      <div className="font-mono-ui text-2xl sm:text-3xl font-bold text-foreground mt-1">
+                        {t.tabs.analytics.kpi2Val}
+                      </div>
+                    </div>
+                    <div className="rounded-2xl bg-background border border-border/80 p-4">
+                      <div className="text-xs text-muted-foreground">{t.tabs.analytics.kpi3Label}</div>
+                      <div className="font-mono-ui text-2xl sm:text-3xl font-bold text-primary mt-1">
+                        {t.tabs.analytics.kpi3Val}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-background border border-border/80 p-5 space-y-3">
+                    <div className="flex items-center gap-2 text-sm font-semibold text-foreground">
+                      <FileText className="w-4 h-4 text-primary" />
+                      {t.tabs.analytics.mediaTitle}
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      {t.tabs.analytics.mediaTags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="px-3 py-1.5 rounded-full bg-card border border-border text-xs font-medium text-foreground shadow-sm"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-            <h3 className="text-3xl md:text-4xl font-bold">
-              {t.mediaTitle}
-            </h3>
-            <p className="text-lg text-muted-foreground">
-              {t.mediaBody}
-            </p>
-            <ul className="space-y-3">
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                </div>
-                <span className="text-foreground">{t.mediaPoint1}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                </div>
-                <span className="text-foreground">{t.mediaPoint2}</span>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="w-5 h-5 rounded-full bg-primary/20 flex items-center justify-center mt-0.5 flex-shrink-0">
-                  <div className="w-2 h-2 rounded-full bg-primary" />
-                </div>
-                <span className="text-foreground">{t.mediaPoint3}</span>
-              </li>
-            </ul>
-          </div>
-          <div className="relative">
-            <div className="absolute inset-0 bg-gradient-primary opacity-5 rounded-3xl blur-3xl transform rotate-3"></div>
-            <ZoomableImage
-              src={images.media}
-              alt="Gestión de contenido multimedia del restaurante"
-              className="relative rounded-2xl shadow-medium hover:shadow-lg transition-all duration-300 hover:scale-[1.02]"
-            />
           </div>
         </div>
       </div>
