@@ -9,6 +9,7 @@ interface NavigationProps {
 
 const Navigation = ({ onRequestDemoClick }: NavigationProps) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showStickyCta, setShowStickyCta] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { language, setLanguage } = useLanguage();
 
@@ -54,7 +55,10 @@ const Navigation = ({ onRequestDemoClick }: NavigationProps) => {
   const t = copy[language];
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 16);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 16);
+      setShowStickyCta(window.scrollY > 420);
+    };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -130,30 +134,34 @@ const Navigation = ({ onRequestDemoClick }: NavigationProps) => {
               href="https://reserbot.ndxai.eu/login"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm font-medium text-muted-foreground hover:text-foreground px-2.5 py-2 transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-foreground px-3 py-2 rounded-full border border-border/80 bg-card/70 hover:bg-card transition-colors"
             >
               {t.login}
             </a>
 
-            <Button
-              size="sm"
-              className="h-9 px-4 rounded-full bg-primary hover:bg-primary-dark text-primary-foreground font-semibold shadow-soft"
-              onClick={onRequestDemoClick}
-            >
-              {t.cta}
-              <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
-            </Button>
+            {showStickyCta && (
+              <Button
+                size="sm"
+                className="h-9 px-4 rounded-full bg-primary hover:bg-primary-dark text-primary-foreground font-semibold shadow-soft animate-in fade-in duration-200"
+                onClick={onRequestDemoClick}
+              >
+                {t.cta}
+                <ArrowRight className="ml-1.5 w-3.5 h-3.5" />
+              </Button>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex lg:hidden items-center gap-2">
-            <Button
-              size="sm"
-              className="h-8 px-3 rounded-full bg-primary hover:bg-primary-dark text-primary-foreground text-xs font-semibold"
-              onClick={onRequestDemoClick}
-            >
-              {t.cta}
-            </Button>
+            {showStickyCta && (
+              <Button
+                size="sm"
+                className="h-8 px-3 rounded-full bg-primary hover:bg-primary-dark text-primary-foreground text-xs font-semibold animate-in fade-in duration-200"
+                onClick={onRequestDemoClick}
+              >
+                {t.cta}
+              </Button>
+            )}
             <button
               type="button"
               className="p-2 rounded-lg text-foreground hover:bg-secondary/80 transition-colors"

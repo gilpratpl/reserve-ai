@@ -16,7 +16,7 @@ const HowItWorks = () => {
           num: "01",
           title: "Configuramos tu sala y reglas",
           description:
-            "Cargamos tu plano de mesas, horarios, turnos, carta y políticas de depósito junto a ti.",
+            "Cargamos tus mesas, horarios, turnos, carta y políticas de depósito junto a ti.",
         },
         {
           num: "02",
@@ -43,7 +43,7 @@ const HowItWorks = () => {
           num: "01",
           title: "Configurem la sala i les regles",
           description:
-            "Carreguem el teu plànol de taules, horaris, torns, carta i polítiques de dipòsit amb tu.",
+            "Carreguem les teves taules, horaris, torns, carta i polítiques de dipòsit amb tu.",
         },
         {
           num: "02",
@@ -70,7 +70,7 @@ const HowItWorks = () => {
           num: "01",
           title: "We configure your dining room",
           description:
-            "We set up your floor plan, opening hours, shifts, menu, and deposit rules together with you.",
+            "We set up your tables, opening hours, shifts, menu, and deposit rules together with you.",
         },
         {
           num: "02",
@@ -97,7 +97,7 @@ const HowItWorks = () => {
           num: "01",
           title: "Configuriamo sala e regole",
           description:
-            "Carichiamo mappa tavoli, orari, turni, menù e politiche di deposito insieme a te.",
+            "Carichiamo tavoli, orari, turni, menù e politiche di deposito insieme a te.",
         },
         {
           num: "02",

@@ -34,7 +34,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: false,
           features: [
             { text: "Bot de WhatsApp 24/7", included: true },
-            { text: "Dashboard completo y plano de mesas", included: true },
+            { text: "Dashboard completo y control de sala", included: true },
             { text: "Confirmaciones y recordatorios automáticos", included: true },
             { text: "Sin compromiso ni tarjeta", included: true },
             { text: "Depósitos anti no-show", included: false },
@@ -50,7 +50,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: true,
           features: [
             { text: "Bot de WhatsApp 24/7 multiidioma", included: true },
-            { text: "Dashboard completo y plano visual", included: true },
+            { text: "Dashboard completo y horarios en vivo", included: true },
             { text: "Confirmaciones y recordatorios inteligentes", included: true },
             { text: "Depósitos anti no-show y analítica avanzada", included: true },
             { text: "Soporte prioritario 24/7", included: true },
@@ -94,7 +94,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: false,
           features: [
             { text: "Bot de WhatsApp 24/7", included: true },
-            { text: "Dashboard complet i plànol de taules", included: true },
+            { text: "Dashboard complet i control de sala", included: true },
             { text: "Confirmacions i recordatoris automàtics", included: true },
             { text: "Sense compromís ni targeta", included: true },
             { text: "Dipòsits anti no-show", included: false },
@@ -110,7 +110,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: true,
           features: [
             { text: "Bot de WhatsApp 24/7 multiidioma", included: true },
-            { text: "Dashboard complet i plànol visual", included: true },
+            { text: "Dashboard complet i horaris en directe", included: true },
             { text: "Confirmacions i recordatoris intel·ligents", included: true },
             { text: "Dipòsits anti no-show i analítica avançada", included: true },
             { text: "Suport prioritari 24/7", included: true },
@@ -154,7 +154,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: false,
           features: [
             { text: "24/7 WhatsApp AI bot", included: true },
-            { text: "Full dashboard & visual floor plan", included: true },
+            { text: "Full dashboard & live table schedule", included: true },
             { text: "Automated confirmations & reminders", included: true },
             { text: "No commitment or credit card", included: true },
             { text: "Anti no-show deposits", included: false },
@@ -170,7 +170,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: true,
           features: [
             { text: "Multilingual 24/7 WhatsApp bot", included: true },
-            { text: "Full dashboard & visual floor plan", included: true },
+            { text: "Full dashboard & live table schedule", included: true },
             { text: "Smart confirmations & reminders", included: true },
             { text: "Anti no-show deposits & analytics", included: true },
             { text: "Priority 24/7 support", included: true },
@@ -214,7 +214,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: false,
           features: [
             { text: "Bot WhatsApp 24/7", included: true },
-            { text: "Dashboard completo e mappa tavoli", included: true },
+            { text: "Dashboard completo e controllo sala", included: true },
             { text: "Conferme e promemoria automatici", included: true },
             { text: "Nessun impegno né carta", included: true },
             { text: "Depositi anti no-show", included: false },
@@ -230,7 +230,7 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           popular: true,
           features: [
             { text: "Bot WhatsApp 24/7 multilingua", included: true },
-            { text: "Dashboard completo e mappa visiva", included: true },
+            { text: "Dashboard completo e orari in tempo reale", included: true },
             { text: "Conferme e promemoria intelligenti", included: true },
             { text: "Depositi anti no-show e analitica avanzata", included: true },
             { text: "Supporto prioritario 24/7", included: true },

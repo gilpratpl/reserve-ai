@@ -60,7 +60,7 @@ const Features = () => {
       titleStart: "Todo tu restaurante,",
       titleAccent: "bajo control",
       subtitle:
-        "Un solo sistema que conecta WhatsApp, llamadas telefónicas, plano de mesas y depósitos anti no-show.",
+        "Un solo sistema que conecta WhatsApp, llamadas telefónicas, control de sala y depósitos anti no-show.",
       zoomHint: "Ampliar",
       tabs: {
         bot: {
@@ -131,7 +131,7 @@ const Features = () => {
       titleStart: "Tot el teu restaurant,",
       titleAccent: "sota control",
       subtitle:
-        "Un sol sistema que connecta WhatsApp, trucades telefòniques, plànol de taules i dipòsits anti no-show.",
+        "Un sol sistema que connecta WhatsApp, trucades telefòniques, control de sala i dipòsits anti no-show.",
       zoomHint: "Ampliar",
       tabs: {
         bot: {
@@ -202,7 +202,7 @@ const Features = () => {
       titleStart: "Your entire dining room,",
       titleAccent: "under control",
       subtitle:
-        "One system connecting WhatsApp, phone calls, visual floor plans, and anti no-show deposits.",
+        "One system connecting WhatsApp, phone calls, real-time table schedules, and anti no-show deposits.",
       zoomHint: "Expand",
       tabs: {
         bot: {
@@ -273,7 +273,7 @@ const Features = () => {
       titleStart: "Tutto il tuo ristorante,",
       titleAccent: "sotto controllo",
       subtitle:
-        "Un unico sistema che collega WhatsApp, chiamate telefoniche, mappa tavoli e depositi anti no-show.",
+        "Un unico sistema che collega WhatsApp, chiamate telefoniche, controllo sala e depositi anti no-show.",
       zoomHint: "Ingrandisci",
       tabs: {
         bot: {

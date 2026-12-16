@@ -6,7 +6,7 @@ const Footer = () => {
   const copy = {
     es: {
       brandDescription:
-        "Reservas automáticas con IA para restaurantes. WhatsApp, llamadas, plano de mesas y depósitos anti no-show.",
+        "Reservas automáticas con IA para restaurantes. WhatsApp, llamadas, control de sala y depósitos anti no-show.",
       productBy: "Producto de",
       productLabel: "Producto",
       companyLabel: "Empresa",
@@ -20,7 +20,7 @@ const Footer = () => {
     },
     en: {
       brandDescription:
-        "AI-powered restaurant bookings. WhatsApp, phone calls, visual floor plans, and anti no-show deposits.",
+        "AI-powered restaurant bookings. WhatsApp, phone calls, live table management, and anti no-show deposits.",
       productBy: "A product by",
       productLabel: "Product",
       companyLabel: "Company",
@@ -34,7 +34,7 @@ const Footer = () => {
     },
     ca: {
       brandDescription:
-        "Reserves automàtiques amb IA per a restaurants. WhatsApp, trucades, plànol de taules i dipòsits anti no-show.",
+        "Reserves automàtiques amb IA per a restaurants. WhatsApp, trucades, control de sala i dipòsits anti no-show.",
       productBy: "Producte de",
       productLabel: "Producte",
       companyLabel: "Empresa",
@@ -48,7 +48,7 @@ const Footer = () => {
     },
     it: {
       brandDescription:
-        "Prenotazioni automatiche con IA per ristoranti. WhatsApp, chiamate, mappa tavoli e depositi anti no-show.",
+        "Prenotazioni automatiche con IA per ristoranti. WhatsApp, chiamate, controllo sala e depositi anti no-show.",
       productBy: "Prodotto di",
       productLabel: "Prodotto",
       companyLabel: "Azienda",

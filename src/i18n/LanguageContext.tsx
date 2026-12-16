@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 
 export type Language = "es" | "en" | "ca" | "it";
 
@@ -51,8 +51,22 @@ export const LANGUAGE_OPTIONS: { code: Language; short: string; label: string }[
   { code: "it", short: "IT", label: "Italiano" },
 ];
 
+const PAGE_TITLES: Record<Language, string> = {
+  es: "Reserbot · Reservas automáticas con IA para restaurantes",
+  ca: "Reserbot · Reserves automàtiques amb IA per a restaurants",
+  en: "Reserbot · AI-Powered Restaurant Reservations",
+  it: "Reserbot · Prenotazioni automatiche con IA per ristoranti",
+};
+
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguageState] = useState<Language>(() => detectBrowserLanguage());
+
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = language;
+      document.title = PAGE_TITLES[language];
+    }
+  }, [language]);
 
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);

@@ -6,9 +6,9 @@ import {
   Check,
   CheckCheck,
   CreditCard,
+  ExternalLink,
   MessageCircle,
   Play,
-  Sparkles,
   Sun,
 } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
@@ -35,8 +35,8 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       subtitle:
         "Tu asistente de IA atiende WhatsApp y llamadas 24/7, asigna mesas en tiempo real y cobra depósitos para eliminar los no-shows.",
       primaryCta: "Solicitar demo",
-      videoCta: "Ver vídeo (1 min)",
-      liveDemoLink: "O explora la demo interactiva",
+      liveDemoCta: "Probar demo en directo",
+      videoLink: "Ver vídeo de 1 min",
       stats: [
         { value: "24/7", label: "Atención automática" },
         { value: "< 5s", label: "Respuesta en WhatsApp" },
@@ -86,8 +86,8 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       subtitle:
         "El teu assistent d'IA atén WhatsApp i trucades 24/7, assigna taules en temps real i cobra dipòsits per eliminar els no-shows.",
       primaryCta: "Sol·licitar demo",
-      videoCta: "Veure vídeo (1 min)",
-      liveDemoLink: "O explora la demo interactiva",
+      liveDemoCta: "Provar demo en directe",
+      videoLink: "Veure vídeo d'1 min",
       stats: [
         { value: "24/7", label: "Atenció automàtica" },
         { value: "< 5s", label: "Resposta a WhatsApp" },
@@ -137,8 +137,8 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       subtitle:
         "Your AI host answers WhatsApp and phone calls 24/7, assigns tables in real time, and collects deposits to eliminate no-shows.",
       primaryCta: "Book a demo",
-      videoCta: "Watch video (1 min)",
-      liveDemoLink: "Or explore the live demo",
+      liveDemoCta: "Try live demo",
+      videoLink: "Watch 1-min video",
       stats: [
         { value: "24/7", label: "Automated host" },
         { value: "< 5s", label: "WhatsApp reply" },
@@ -188,8 +188,8 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       subtitle:
         "Il tuo assistente IA risponde su WhatsApp e telefono 24/7, assegna i tavoli in tempo reale e gestisce depositi anti no-show.",
       primaryCta: "Richiedi demo",
-      videoCta: "Guarda video (1 min)",
-      liveDemoLink: "Oppure esplora la demo live",
+      liveDemoCta: "Prova la demo live",
+      videoLink: "Guarda video (1 min)",
       stats: [
         { value: "24/7", label: "Risposta automatica" },
         { value: "< 5s", label: "Risposta WhatsApp" },
@@ -255,7 +255,11 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
 
   return (
     <section className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden">
-      <div className="container mx-auto">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 right-0 w-[560px] h-[560px] rounded-full bg-primary/[0.06] blur-3xl"
+      />
+      <div className="container relative mx-auto">
         <div className="grid lg:grid-cols-[1.02fr_1.08fr] gap-12 lg:gap-14 items-center">
           {/* Left: Editorial Copy */}
           <div className="space-y-7 text-left">
@@ -277,7 +281,7 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
             </p>
 
             {/* CTAs */}
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button
                   size="lg"
@@ -291,23 +295,23 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
                 <Button
                   size="lg"
                   variant="outline"
-                  className="h-12 px-6 rounded-full bg-card hover:bg-secondary/70 border-border text-foreground font-semibold text-base"
-                  onClick={() => setVideoOpen(true)}
+                  className="h-12 px-6 rounded-full bg-card hover:bg-secondary/70 border-border text-foreground font-semibold text-base shadow-soft"
+                  onClick={onLiveDemoClick}
                 >
-                  <Play className="mr-2 w-4 h-4 text-primary fill-primary" />
-                  {t.videoCta}
+                  <ExternalLink className="mr-2 w-4 h-4 text-primary" />
+                  {t.liveDemoCta}
                 </Button>
               </div>
 
               <div>
                 <button
                   type="button"
-                  onClick={onLiveDemoClick}
+                  onClick={() => setVideoOpen(true)}
                   className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
                 >
-                  <Sparkles className="w-3.5 h-3.5 text-primary" />
+                  <Play className="w-3.5 h-3.5 text-primary fill-primary" />
                   <span className="underline underline-offset-4 decoration-border hover:decoration-primary">
-                    {t.liveDemoLink}
+                    {t.videoLink}
                   </span>
                 </button>
               </div>
