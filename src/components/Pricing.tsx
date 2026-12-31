@@ -42,6 +42,22 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           ] as PlanFeature[],
         },
         {
+          name: "Widget Web",
+          price: "30",
+          unit: "month",
+          description: "Solo widget de reservas online para tu web",
+          cta: "Solicitar Widget Web",
+          popular: false,
+          features: [
+            { text: "Widget de reservas integrable en tu web", included: true },
+            { text: "Dashboard completo y control de sala", included: true },
+            { text: "Confirmaciones y recordatorios automáticos", included: true },
+            { text: "Depósitos anti no-show", included: true },
+            { text: "Bot de WhatsApp 24/7", included: false },
+            { text: "Bot de llamadas telefónicas", included: false },
+          ] as PlanFeature[],
+        },
+        {
           name: "Professional",
           price: "55",
           unit: "month",
@@ -98,6 +114,22 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
             { text: "Confirmacions i recordatoris automàtics", included: true },
             { text: "Sense compromís ni targeta", included: true },
             { text: "Dipòsits anti no-show", included: false },
+            { text: "Bot de trucades telefòniques", included: false },
+          ] as PlanFeature[],
+        },
+        {
+          name: "Widget Web",
+          price: "30",
+          unit: "month",
+          description: "Només widget de reserves online per al teu web",
+          cta: "Sol·licitar Widget Web",
+          popular: false,
+          features: [
+            { text: "Widget de reserves integrable al teu web", included: true },
+            { text: "Dashboard complet i control de sala", included: true },
+            { text: "Confirmacions i recordatoris automàtics", included: true },
+            { text: "Dipòsits anti no-show", included: true },
+            { text: "Bot de WhatsApp 24/7", included: false },
             { text: "Bot de trucades telefòniques", included: false },
           ] as PlanFeature[],
         },
@@ -162,6 +194,22 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           ] as PlanFeature[],
         },
         {
+          name: "Web Widget",
+          price: "30",
+          unit: "month",
+          description: "Online booking widget for your website only",
+          cta: "Choose Web Widget",
+          popular: false,
+          features: [
+            { text: "Embeddable website booking widget", included: true },
+            { text: "Full dashboard & live table schedule", included: true },
+            { text: "Automated confirmations & reminders", included: true },
+            { text: "Anti no-show deposits", included: true },
+            { text: "24/7 WhatsApp AI bot", included: false },
+            { text: "AI phone voice assistant", included: false },
+          ] as PlanFeature[],
+        },
+        {
           name: "Professional",
           price: "55",
           unit: "month",
@@ -222,6 +270,22 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           ] as PlanFeature[],
         },
         {
+          name: "Widget Web",
+          price: "30",
+          unit: "month",
+          description: "Solo widget di prenotazione online per il tuo sito",
+          cta: "Richiedi Widget Web",
+          popular: false,
+          features: [
+            { text: "Widget di prenotazione integrabile nel tuo sito", included: true },
+            { text: "Dashboard completo e controllo sala", included: true },
+            { text: "Conferme e promemoria automatici", included: true },
+            { text: "Depositi anti no-show", included: true },
+            { text: "Bot WhatsApp 24/7", included: false },
+            { text: "Bot di chiamate telefoniche", included: false },
+          ] as PlanFeature[],
+        },
+        {
           name: "Professional",
           price: "55",
           unit: "month",
@@ -274,11 +338,11 @@ const Pricing = ({ onSelectPlan }: PricingProps) => {
           <p className="text-base sm:text-lg text-muted-foreground mt-4">{t.subtitle}</p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 items-stretch">
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
           {t.plans.map((plan) => (
             <div
               key={plan.name}
-              className={`relative rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all ${
+              className={`relative rounded-3xl p-6 sm:p-7 flex flex-col justify-between transition-all ${
                 plan.popular
                   ? "bg-foreground text-background border-2 border-foreground shadow-medium"
                   : "bg-card text-foreground border border-border/90 shadow-soft"
