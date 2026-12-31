@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const Footer = () => {
@@ -15,6 +16,9 @@ const Footer = () => {
       linkPricing: "Precios",
       linkContact: "Contacto",
       linkLogin: "Acceder a la app",
+      linkPrivacy: "Privacidad",
+      linkTerms: "Condiciones",
+      linkNotice: "Aviso legal",
       bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". Todos los derechos reservados.",
     },
@@ -29,6 +33,9 @@ const Footer = () => {
       linkPricing: "Pricing",
       linkContact: "Contact",
       linkLogin: "Open app",
+      linkPrivacy: "Privacy Policy",
+      linkTerms: "Terms",
+      linkNotice: "Legal Notice",
       bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". All rights reserved.",
     },
@@ -43,6 +50,9 @@ const Footer = () => {
       linkPricing: "Preus",
       linkContact: "Contacte",
       linkLogin: "Accedir a l'app",
+      linkPrivacy: "Privacitat",
+      linkTerms: "Condicions",
+      linkNotice: "Avís legal",
       bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". Tots els drets reservats.",
     },
@@ -57,6 +67,9 @@ const Footer = () => {
       linkPricing: "Prezzi",
       linkContact: "Contatto",
       linkLogin: "Accedi all'app",
+      linkPrivacy: "Privacy",
+      linkTerms: "Condizioni",
+      linkNotice: "Note legali",
       bottomTextPrefix: "© 2026 Reserbot ·",
       bottomTextSuffix: ". Tutti i diritti riservati.",
     },
@@ -85,7 +98,7 @@ const Footer = () => {
                 rel="noopener noreferrer"
                 className="text-primary hover:underline font-semibold"
               >
-                Neural Dynamics AI (NDXai)
+                Neural Dynamics AI S.L. (NDXai)
               </a>
             </p>
           </div>
@@ -148,6 +161,17 @@ const Footer = () => {
             </a>
             {t.bottomTextSuffix}
           </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link to="/privacidad" className="hover:text-primary transition-colors">
+              {t.linkPrivacy}
+            </Link>
+            <Link to="/condiciones" className="hover:text-primary transition-colors">
+              {t.linkTerms}
+            </Link>
+            <Link to="/aviso-legal" className="hover:text-primary transition-colors">
+              {t.linkNotice}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -40,7 +40,6 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       stats: [
         { value: "24/7", label: "Atención automática" },
         { value: "< 5s", label: "Respuesta en WhatsApp" },
-        { value: "+50", label: "Restaurantes activos" },
       ],
       scenarios: {
         booking: {
@@ -91,7 +90,6 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       stats: [
         { value: "24/7", label: "Atenció automàtica" },
         { value: "< 5s", label: "Resposta a WhatsApp" },
-        { value: "+50", label: "Restaurants actius" },
       ],
       scenarios: {
         booking: {
@@ -142,7 +140,6 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       stats: [
         { value: "24/7", label: "Automated host" },
         { value: "< 5s", label: "WhatsApp reply" },
-        { value: "+50", label: "Active restaurants" },
       ],
       scenarios: {
         booking: {
@@ -193,7 +190,6 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
       stats: [
         { value: "24/7", label: "Risposta automatica" },
         { value: "< 5s", label: "Risposta WhatsApp" },
-        { value: "+50", label: "Ristoranti attivi" },
       ],
       scenarios: {
         booking: {
@@ -318,7 +314,7 @@ const Hero = ({ onRequestDemoClick, onLiveDemoClick }: HeroProps) => {
             </div>
 
             {/* Crisp Metrics */}
-            <div className="grid grid-cols-3 gap-6 pt-6 border-t border-border/80 max-w-md">
+            <div className="grid grid-cols-2 gap-6 pt-6 border-t border-border/80 max-w-sm">
               {t.stats.map((stat) => (
                 <div key={stat.label}>
                   <div className="font-mono-ui text-2xl sm:text-3xl font-semibold text-foreground">
